@@ -33,6 +33,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
     })
 
     test('a recipe without photo gets a dark placeholder under white text', async ({ page }) => {
+      // Every real recipe has a photo now, so simulate one without it.
+      await page.route('**/api/recetas?*', async route => {
+        const res = await route.fetch()
+        const body = await res.json()
+        body.resultados[0].imagen = null
+        await route.fulfill({ response: res, json: body })
+      })
       await page.goto('/?ingredientes=Pollo')
       const sinFoto = page.locator('[data-sin-foto]').first()
       await expect(sinFoto).toBeVisible()
