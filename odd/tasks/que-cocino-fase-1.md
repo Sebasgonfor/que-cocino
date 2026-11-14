@@ -11,9 +11,9 @@
 
 | ID | Tarea | Ruta | Estado | Evidencia |
 |----|-------|------|--------|-----------|
-| T1 | Base desplegada: Next, CI, /api/ingredientes | inline (plan detallado, 1 escritor) | pendiente | |
-| T2 | Lógica de coincidencia | inline | pendiente | |
-| T3 | API de recetas y errores | inline | pendiente | |
+| T1 | Base desplegada: Next, CI, /api/ingredientes | inline (plan detallado, 1 escritor) | hecho (deploy Vercel pendiente: login del usuario) | 6004c3c, npm test 2/2 |
+| T2 | Lógica de coincidencia | inline | hecho | 7bcb5d3, npm test 15/15 |
+| T3 | API de recetas y errores | inline | hecho | a6fbd56, npm test 23/23 + tsc ok |
 | T4 | Sistema visual estilo Apple | inline | pendiente | |
 | T5 | Búsqueda, estados y animaciones | inline | pendiente | |
 | T6 | Detalle de receta | inline | pendiente | |
@@ -22,4 +22,4 @@
 Ruta: el usuario eligió ejecución nativa; el plan ya resuelve diseño e interfaces, por eso no se delega escritura.
 
 ## Siguiente paso
-T1.
+T4.
