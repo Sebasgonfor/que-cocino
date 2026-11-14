@@ -100,6 +100,24 @@ body {
   }
 }
 
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+.anim-fade {
+  animation: aparecer 200ms var(--ease);
+}
+.anim-sheet {
+  animation: subir 480ms var(--ease);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

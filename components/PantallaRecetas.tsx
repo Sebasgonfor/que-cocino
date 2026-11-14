@@ -2,8 +2,12 @@
 
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { useRecetaUrl } from '@/hooks/useRecetaUrl'
 import { useRecetas } from '@/hooks/useRecetas'
+import type { Receta } from '@/lib/recetas/tipos'
+import { Aviso } from './Aviso'
+import { DetalleReceta } from './DetalleReceta'
 import { BuscadorIngredientes } from './BuscadorIngredientes'
 import { ErrorRecetas, Esqueletos, SinResultados } from './Estados'
 import { RecetaDestacada } from './RecetaDestacada'
@@ -13,7 +17,7 @@ const EASE = [0.32, 0.72, 0, 1] as const
 
 const leerIngredientes = (valor: string | null) => [...new Set((valor ?? '').split(',').map(s => s.trim()).filter(Boolean))].slice(0, 20)
 
-export function PantallaRecetas({ onAbrir }: { onAbrir?: (id: string) => void }) {
+export function PantallaRecetas() {
   const router = useRouter()
   const pathname = usePathname()
   const params = useSearchParams()
@@ -33,11 +37,40 @@ export function PantallaRecetas({ onAbrir }: { onAbrir?: (id: string) => void })
     [pathname, router],
   )
 
-  const abrir = onAbrir ?? (() => {})
+  const { id: abierta, abrir, cerrar } = useRecetaUrl()
+  const [cargada, setCargada] = useState<Receta | null>(null)
+  const [aviso, setAviso] = useState<string | null>(null)
+  const ocultarAviso = useCallback(() => setAviso(null), [])
+
+  useEffect(() => {
+    if (!abierta) return
+    const control = new AbortController()
+    fetch(`/api/recetas/${encodeURIComponent(abierta)}`, { signal: control.signal })
+      .then(async r => {
+        if (r.status === 404) {
+          setAviso('Esa receta ya no está disponible')
+          cerrar()
+          return
+        }
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        setCargada(await r.json())
+      })
+      .catch(() => {
+        if (control.signal.aborted) return
+        setAviso('No pudimos abrir la receta. Inténtalo otra vez.')
+        cerrar()
+      })
+    return () => control.abort()
+  }, [abierta, cerrar])
+
+  // Cards already carry the recipe, so the sheet opens without waiting for the request.
+  const detalle = abierta ? (cargada?.id === abierta ? cargada : resultados.find(r => r.id === abierta)) : undefined
   const [destacada, ...resto] = resultados
 
   return (
     <MotionConfig reducedMotion="user">
+      <Aviso mensaje={aviso} onOcultar={ocultarAviso} />
+      {detalle && <DetalleReceta key={detalle.id} receta={detalle} ingredientes={ingredientes} onCerrar={cerrar} onAviso={setAviso} />}
       <BuscadorIngredientes ingredientes={ingredientes} onCambiar={cambiar} />
       <section aria-label="Recetas" aria-live="polite" aria-busy={actualizando} className="flex flex-col gap-5 sm:gap-7">
         {estado === 'cargando' ? (
