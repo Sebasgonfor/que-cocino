@@ -70,7 +70,7 @@ export function DetalleReceta({ receta, ingredientes, onCerrar, onAviso }: Props
   return (
     <Dialog.Root open onOpenChange={abierto => !abierto && onCerrar()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="anim-fade fixed inset-0 z-40 bg-black/40" />
+        <Dialog.Overlay data-fondo-detalle className="anim-fade fixed inset-0 z-40 bg-black/35 backdrop-blur-xl backdrop-saturate-150" />
         <Dialog.Content
           aria-describedby={undefined}
           onOpenAutoFocus={e => {
@@ -85,6 +85,8 @@ export function DetalleReceta({ receta, ingredientes, onCerrar, onAviso }: Props
         >
           <div className="relative">
             <FotoReceta receta={receta} prioridad sizes="(min-width: 820px) 820px, 100vw" className="relative h-[280px] sm:h-[320px]" />
+            {/* Light photos (white plates) hide the clear-glass buttons; this scrim keeps them readable. */}
+            <div data-velo aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0))]" />
             <div className="absolute inset-x-4 top-[calc(16px+env(safe-area-inset-top))] flex justify-between sm:top-[18px]">
               <Dialog.Close aria-label="Cerrar" className="glass-clear grid size-11 place-items-center rounded-full shadow-[0_4px_14px_rgba(0,0,0,0.18)] transition-transform duration-200 ease-apple active:scale-90">
                 <IconoCerrar size={18} />

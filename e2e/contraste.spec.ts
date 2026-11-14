@@ -43,3 +43,55 @@ for (const colorScheme of ['light', 'dark'] as const) {
     })
   })
 }
+
+test.describe('detail over a light photo', () => {
+  test('blurs the page behind the sheet', async ({ page }) => {
+    await page.goto('/?receta=huevos-pericos')
+    await expect(page.getByRole('dialog')).toBeVisible()
+    const filtro = await page.locator('[data-fondo-detalle]').evaluate(el => getComputedStyle(el).backdropFilter)
+    expect(filtro).toContain('blur')
+  })
+
+  test('darkens the top of the photo under the clear-glass buttons', async ({ page }) => {
+    await page.goto('/?receta=huevos-pericos')
+    const velo = page.getByRole('dialog').locator('[data-velo]')
+    await expect(velo).toBeAttached()
+    const fondo = await velo.evaluate(el => getComputedStyle(el).backgroundImage)
+    const alfa = Number(fondo.match(/rgba\(0, 0, 0, ([\d.]+)\)/)?.[1] ?? 0)
+    expect(alfa).toBeGreaterThanOrEqual(0.4)
+  })
+  test('the sheet uses a thin, quiet scrollbar', async ({ page }) => {
+    await page.goto('/?receta=huevos-pericos')
+    const estilo = await page.getByRole('dialog').evaluate(el => {
+      const c = getComputedStyle(el)
+      return { ancho: c.scrollbarWidth, color: c.scrollbarColor }
+    })
+    expect(estilo.ancho).toBe('thin')
+    expect(estilo.color).not.toBe('auto')
+  })
+})
+
+test('clickable things show the hand cursor, disabled ones do not', async ({ page }) => {
+  await page.goto('/?ingredientes=Huevo')
+  const cursor = (sel: string) => page.locator(sel).first().evaluate(el => getComputedStyle(el).cursor)
+  await expect(page.locator('[data-receta]').first()).toBeVisible()
+  expect(await cursor('[data-receta]')).toBe('pointer')
+  expect(await cursor('button[aria-label^="Quitar"]')).toBe('pointer')
+  expect(await cursor('nav button[aria-disabled="true"]')).toBe('not-allowed')
+})
+
+test('the search field shows one soft focus ring, not two outlines', async ({ page }) => {
+  await page.goto('/')
+  const input = page.getByRole('combobox')
+  await input.focus()
+  await page.keyboard.press('Shift+Tab')
+  await page.keyboard.press('Tab')
+  const estilos = await input.evaluate(el => ({
+    input: getComputedStyle(el).outlineStyle,
+    campo: getComputedStyle(el.parentElement!).outlineStyle,
+    halo: getComputedStyle(el.parentElement!).boxShadow,
+  }))
+  expect(estilos.input).toBe('none')
+  expect(estilos.campo).toBe('none')
+  expect(estilos.halo).not.toBe('none')
+})

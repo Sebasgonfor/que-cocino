@@ -84,7 +84,7 @@ export function BuscadorIngredientes({ ingredientes, onCambiar }: Props) {
         <label htmlFor={`${id}-input`} className="sr-only">
           Ingredientes que tienes
         </label>
-        <div className="flex h-12 items-center gap-2.5 rounded-xl bg-fill px-3.5 focus-within:outline-3 focus-within:outline-accent">
+        <div className="flex h-12 items-center gap-2.5 rounded-xl bg-fill px-3.5 transition-shadow duration-200 ease-apple focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_35%,transparent)]">
           <IconoBuscar size={18} className="flex-none text-secondary" />
           <input
             ref={input}
