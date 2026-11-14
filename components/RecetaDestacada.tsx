@@ -1,7 +1,7 @@
 'use client'
 
 import type { Resultado } from '@/lib/recetas/coincidencia'
-import { categoriaNombre, faltanCuenta } from '@/lib/recetas/textos'
+import { categoriaNombre, faltanCuenta, porciones } from '@/lib/recetas/textos'
 import { FotoReceta } from './FotoReceta'
 import { IconoCheck } from './iconos'
 
@@ -28,7 +28,7 @@ export function RecetaDestacada({ receta, onAbrir }: { receta: Resultado; onAbri
           </span>
           <span className="text-[26px] font-bold leading-none tracking-[-0.02em] sm:text-[44px] sm:tracking-[-0.025em]">{receta.nombre}</span>
           <span className="text-[14px] opacity-90 sm:text-[16px]">
-            {categoriaNombre[receta.categoria]} · {receta.tiempo} min · {receta.porciones} porciones
+            {categoriaNombre[receta.categoria]} · {receta.tiempo} min · {porciones(receta.porciones)}
           </span>
         </span>
         <span className="hidden rounded-full bg-white px-5 py-3 text-[16px] font-semibold text-[#1D1D1F] transition-transform duration-200 ease-apple group-hover:scale-[1.03] sm:inline-block">

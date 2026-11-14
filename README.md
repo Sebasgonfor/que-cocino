@@ -4,7 +4,7 @@ Dime qué tienes en la nevera y te digo qué cocinar. Escribe los ingredientes q
 
 Proyecto de la Formativa No1 de Desarrollo Web: una **API REST de consulta** y un **frontend que la consume**, en un solo proyecto Next.js.
 
-- **Demo:** _pendiente (enlace de Vercel)_
+- **Demo:** https://que-cocino-weld.vercel.app
 - **Stack:** Next.js 16 (App Router y Route Handlers), React 19, TypeScript, Tailwind CSS 4, Motion, Radix Dialog, Vitest, Playwright.
 
 ## Cómo correrlo

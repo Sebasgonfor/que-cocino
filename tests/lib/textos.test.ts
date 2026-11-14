@@ -12,3 +12,11 @@ describe('Spanish plural copy', () => {
     expect(faltanCorto(['Papa', 'Cebolla'])).toBe('Faltan papa, cebolla')
   })
 })
+
+describe('porciones', () => {
+  it('uses singular for one serving', async () => {
+    const { porciones } = await import('@/lib/recetas/textos')
+    expect(porciones(1)).toBe('1 porción')
+    expect(porciones(4)).toBe('4 porciones')
+  })
+})
