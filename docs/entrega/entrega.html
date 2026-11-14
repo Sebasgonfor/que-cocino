@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Qué cocino? · Formativa No1</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --text: #1d1d1f; --sec: #6e6e73; --sep: #e5e5ea; --fill: #f5f5f7; --accent: #0066cc; --ok: #1e7b34; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; color: var(--text); font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1 { font-size: 34pt; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 6pt; }
+  h2 { font-size: 17pt; letter-spacing: -0.02em; margin: 0 0 8pt; padding-top: 4pt; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; }
+  p { margin: 0 0 7pt; }
+  a { color: var(--accent); text-decoration: none; }
+  .sec { color: var(--sec); }
+  .pag { break-before: page; }
+  .eyebrow { font-size: 9pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6pt; }
+  .portada { display: flex; flex-direction: column; gap: 14pt; }
+  .lead { font-size: 13pt; color: var(--sec); max-width: 150mm; }
+  .enlaces { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+  .enlace { background: var(--fill); border-radius: 10pt; padding: 9pt 12pt; }
+  .enlace b { display: block; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sec); font-weight: 600; }
+  .enlace span { font-size: 11pt; font-weight: 600; word-break: break-all; }
+  .meta { display: flex; gap: 18pt; font-size: 9.5pt; color: var(--sec); }
+  img.shot { width: 100%; border-radius: 10pt; border: 0.5pt solid var(--sep); display: block; }
+  .fila { display: grid; gap: 10pt; align-items: start; }
+  .fila.dos { grid-template-columns: 1fr 1fr; }
+  .fila.movil { grid-template-columns: 2.4fr 1fr; }
+  figure { margin: 0; }
+  figcaption { font-size: 8.5pt; color: var(--sec); margin-top: 4pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 4pt 0 8pt; }
+  th { text-align: left; font-weight: 600; color: var(--sec); font-size: 8.5pt; border-bottom: 1pt solid var(--sep); padding: 5pt 6pt; }
+  td { border-bottom: 0.5pt solid var(--sep); padding: 5pt 6pt; vertical-align: top; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: var(--fill); padding: 1pt 4pt; border-radius: 4pt; }
+  pre { font-family: "SF Mono", Menlo, monospace; font-size: 8.5pt; background: var(--fill); padding: 8pt 10pt; border-radius: 8pt; margin: 4pt 0 8pt; white-space: pre-wrap; line-height: 1.45; }
+  ul { margin: 0 0 7pt; padding-left: 14pt; }
+  li { margin-bottom: 2.5pt; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 6pt 0 10pt; }
+  .kpi { background: var(--fill); border-radius: 10pt; padding: 9pt 10pt; }
+  .kpi b { display: block; font-size: 18pt; letter-spacing: -0.02em; }
+  .kpi span { font-size: 8.5pt; color: var(--sec); }
+  .flujo { display: flex; align-items: stretch; gap: 6pt; margin: 6pt 0 10pt; font-size: 9pt; }
+  .caja { flex: 1; border: 1pt solid var(--sep); border-radius: 9pt; padding: 7pt 8pt; }
+  .caja b { display: block; font-size: 9.5pt; margin-bottom: 2pt; }
+  .flecha { align-self: center; color: var(--sec); font-size: 13pt; }
+  .nota { border-left: 3pt solid var(--sep); padding: 2pt 0 2pt 9pt; color: var(--sec); font-size: 9.5pt; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div class="eyebrow">Formativa No1 · Desarrollo Web · Exia</div>
+  <h1>¿Qué cocino?</h1>
+  <p class="lead">Una API REST de consulta de recetas por ingredientes y un frontend que la consume: escribes lo que tienes en la nevera y la app te dice qué puedes cocinar, qué te falta y cómo prepararlo paso a paso.</p>
+  <div class="enlaces">
+    <div class="enlace"><b>Aplicación desplegada</b><span><a href="https://que-cocino-weld.vercel.app">que-cocino-weld.vercel.app</a></span></div>
+    <div class="enlace"><b>Repositorio</b><span><a href="https://github.com/Sebasgonfor/que-cocino">github.com/Sebasgonfor/que-cocino</a></span></div>
+  </div>
+  <div class="meta"><span>Autor: Sebasgonfor</span><span>Entrega: 14 de noviembre de 2026</span><span>Next.js 16 · TypeScript · Vercel</span></div>
+  <figure><img class="shot" src="img/inicio.jpg" alt="Pantalla principal con la búsqueda Huevo, Arroz y Tomate"><figcaption>Búsqueda con «Huevo, Arroz, Tomate»: Arroz con huevo aparece primero con 100 % de coincidencia.</figcaption></figure>
+</section>
+
+<section class="pag">
+  <h2>1. Qué pide la formativa y cómo se cumple</h2>
+  <table>
+    <tr><th style="width:34%">Requisito</th><th>Cómo lo cumple ¿Qué cocino?</th></tr>
+    <tr><td>Diseñar una API REST de consulta</td><td>Tres endpoints <code>GET</code> con respuestas JSON, parámetros validados y un formato de error único (sección 2).</td></tr>
+    <tr><td>Simular el backend</td><td>Route Handlers de Next.js en <code>app/api/</code> que leen un dataset propio (<code>data/recetas.json</code>, 41 recetas y 57 ingredientes) y aplican la lógica de coincidencia en funciones puras de <code>lib/recetas/</code>.</td></tr>
+    <tr><td>Un frontend que consulte la API</td><td>Interfaz en React que pide los datos con <code>fetch</code> a la API (nunca importa el JSON directamente): búsqueda, detalle y modo cocina (secciones 3 y 4).</td></tr>
+    <tr><td>Repositorio y documentación</td><td>Repositorio en GitHub con README en español: cómo correrlo, endpoints con ejemplos, errores y pruebas.</td></tr>
+    <tr><td>Que funcione de verdad</td><td>Desplegado en Vercel, con 88 pruebas unitarias, 23 pruebas de punta a punta e integración continua (sección 6).</td></tr>
+  </table>
+
+  <h3>El problema</h3>
+  <p>Mucha gente abre la nevera, ve ingredientes sueltos y termina pidiendo domicilio porque no sabe qué preparar. ¿Qué cocino? invierte la búsqueda habitual: en vez de buscar una receta y luego comprar, parte de lo que ya tienes.</p>
+  <h3>Cómo funciona la coincidencia</h3>
+  <ul>
+    <li>Coincidencia = ingredientes que tienes ÷ ingredientes necesarios, redondeado a porcentaje. Las recetas con 0 % no aparecen.</li>
+    <li>Sal, pimienta, aceite, agua y azúcar se asumen y no cuentan; los ingredientes opcionales tampoco.</li>
+    <li>La búsqueda ignora mayúsculas, tildes y plurales: «HUEVOS», «huevo» y «Huevos» son lo mismo. «cebolla» encuentra «cebolla larga».</li>
+    <li>Orden: más coincidencia primero; si empatan, la que tiene menos faltantes; después, la más rápida.</li>
+  </ul>
+</section>
+
+<section class="pag">
+  <h2>2. La API</h2>
+  <p>Base: <code>https://que-cocino-weld.vercel.app</code>. Todas las respuestas son JSON.</p>
+  <table>
+    <tr><th style="width:38%">Endpoint</th><th>Qué devuelve</th></tr>
+    <tr><td><code>GET /api/recetas?ingredientes=a,b,c</code></td><td>Recetas ordenadas por coincidencia, con <code>coincidencia</code> (%) y <code>faltan</code>. Sin el parámetro devuelve todas ordenadas por tiempo, con <code>coincidencia: null</code>.</td></tr>
+    <tr><td><code>GET /api/recetas/:id</code></td><td>Una receta completa: ingredientes con cantidad, opcionales y pasos.</td></tr>
+    <tr><td><code>GET /api/ingredientes?q=texto</code></td><td>Ingredientes conocidos ordenados (sin básicos), filtrados por texto. Alimenta el autocompletado.</td></tr>
+  </table>
+  <h3>Ejemplo real de respuesta</h3>
+  <pre>GET /api/recetas?ingredientes=huevo,arroz,tomate
+
+{ "total": 22,
+  "resultados": [
+    { "id": "arroz-con-huevo", "nombre": "Arroz con huevo", "categoria": "almuerzo",
+      "tiempo": 15, "coincidencia": 100, "faltan": [], "ingredientes": [...], "pasos": [...] },
+    ... ] }</pre>
+  <pre>GET /api/ingredientes?q=ceb      →  ["Cebolla", "Cebolla larga"]</pre>
+  <h3>Errores</h3>
+  <p>Siempre con la misma forma, para que el cliente los maneje igual:</p>
+  <pre>GET /api/recetas/pizza   →  404
+{ "error": { "codigo": "NO_ENCONTRADO", "mensaje": "No existe una receta con id 'pizza'." } }</pre>
+  <table>
+    <tr><th>Código</th><th>HTTP</th><th>Cuándo</th></tr>
+    <tr><td><code>PARAMETRO_INVALIDO</code></td><td>400</td><td><code>ingredientes</code> pasa de 500 caracteres o de 20 elementos.</td></tr>
+    <tr><td><code>NO_ENCONTRADO</code></td><td>404</td><td>La receta no existe.</td></tr>
+  </table>
+  <p class="nota">Ninguna entrada del usuario produce un error 500: valores vacíos, espacios, mayúsculas o parámetros repetidos se normalizan o se rechazan con 400. Hay pruebas para cada caso.</p>
+</section>
+
+<section class="pag">
+  <h2>3. El frontend que consume la API</h2>
+  <ul>
+    <li><b>Búsqueda:</b> chips de ingredientes con autocompletado (<code>/api/ingredientes</code>). Cada cambio consulta <code>/api/recetas</code> con espera de 250 ms y cancela la petición anterior, así una respuesta vieja nunca pisa a una nueva.</li>
+    <li><b>Estados:</b> carga con esqueletos, actualización atenuada sin parpadeo, sin resultados («Prueba quitando un ingrediente») y error de red con «Reintentar».</li>
+    <li><b>Detalle:</b> pide <code>/api/recetas/:id</code> y marca cada ingrediente como Tienes, Te falta, Opcional o Básico. El enlace <code>?receta=</code> se puede compartir y el botón Atrás lo cierra.</li>
+    <li><b>Diseño:</b> estilo Apple con vidrio translúcido en los controles, tema claro, oscuro o automático, y versión móvil.</li>
+  </ul>
+  <div class="fila movil">
+    <figure><img class="shot" src="img/detalle.jpg" alt="Detalle de Huevos pericos"><figcaption>Detalle: con huevo, arroz y tomate te falta solo la cebolla larga (67 %).</figcaption></figure>
+    <figure><img class="shot" src="img/movil.jpg" alt="Versión móvil en modo oscuro"><figcaption>Móvil en modo oscuro.</figcaption></figure>
+  </div>
+</section>
+
+<section class="pag">
+  <h2>4. Modo cocina</h2>
+  <p>Desde el detalle, «Empezar a cocinar» abre <code>/cocinar/:id</code>: una guía a pantalla completa, un paso a la vez.</p>
+  <ul>
+    <li>Los tiempos escritos en el paso («3 minutos», «1 hora», «2 minutos por lado») se detectan solos y se convierten en temporizadores con iniciar, pausar, +1 minuto y reiniciar.</li>
+    <li>Si pasas al siguiente paso, el temporizador sigue corriendo arriba y avisa con sonido y vibración al terminar.</li>
+    <li>Se maneja con flechas y espacio en el teclado, o deslizando en el celular. Mantiene la pantalla encendida y puede leer el paso en voz alta.</li>
+  </ul>
+  <div class="fila movil">
+    <figure><img class="shot" src="img/cocina.jpg" alt="Modo cocina con temporizador corriendo"><figcaption>Paso 2: el texto «3 minutos» creó el temporizador, que ya está corriendo.</figcaption></figure>
+    <figure><img class="shot" src="img/cocina-movil.jpg" alt="Modo cocina en móvil"><figcaption>Sancocho en móvil: 25 minutos detectados.</figcaption></figure>
+  </div>
+</section>
+
+<section class="pag">
+  <h2>5. Arquitectura y tecnologías</h2>
+  <div class="flujo">
+    <div class="caja"><b>Navegador</b>React: búsqueda, detalle y modo cocina. Solo habla con la API por HTTP.</div>
+    <div class="flecha">→</div>
+    <div class="caja"><b>API</b>Route Handlers en <code>app/api/</code>: validan parámetros y responden JSON.</div>
+    <div class="flecha">→</div>
+    <div class="caja"><b>Lógica</b>Funciones puras en <code>lib/recetas/</code>: normalizar, coincidir y ordenar.</div>
+    <div class="flecha">→</div>
+    <div class="caja"><b>Datos</b><code>data/recetas.json</code>: 41 recetas con fotos de licencia libre.</div>
+  </div>
+  <table>
+    <tr><th style="width:30%">Pieza</th><th>Tecnología</th></tr>
+    <tr><td>Framework</td><td>Next.js 16 (App Router y Route Handlers), React 19, TypeScript estricto</td></tr>
+    <tr><td>Estilos y movimiento</td><td>Tailwind CSS 4, Motion (animaciones), Radix Dialog (detalle accesible)</td></tr>
+    <tr><td>Pruebas</td><td>Vitest + Testing Library (unitarias y de componentes), Playwright (de punta a punta)</td></tr>
+    <tr><td>Integración y despliegue</td><td>GitHub Actions (lint, tipos, pruebas, build y e2e) y Vercel</td></tr>
+  </table>
+  <h3>Cómo correrlo</h3>
+  <pre>npm install
+npm run dev        # http://localhost:3000
+npm test           # pruebas unitarias
+npm run e2e        # pruebas de punta a punta</pre>
+</section>
+
+<section class="pag">
+  <h2>6. Calidad y evidencia</h2>
+  <div class="kpis">
+    <div class="kpi"><b>88</b><span>pruebas unitarias y de componentes, todas en verde</span></div>
+    <div class="kpi"><b>23</b><span>pruebas de punta a punta con Playwright</span></div>
+    <div class="kpi"><b>97–99</b><span>Lighthouse móvil, rendimiento (en producción)</span></div>
+    <div class="kpi"><b>100</b><span>Lighthouse, accesibilidad y buenas prácticas</span></div>
+  </div>
+  <ul>
+    <li><b>API:</b> ranking real, plurales y tildes, parámetros extraños (<code>,,%20,HUEVOS</code>), límites de 500 caracteres y 20 ingredientes, 404 con el formato de error, y respuesta en menos de 50 ms.</li>
+    <li><b>Frontend:</b> carreras al escribir rápido, estados de carga, vacío y error, foco al abrir y cerrar el detalle, enlace a una receta inexistente, sin scroll horizontal a 375 px, y el mismo flujo con movimiento reducido.</li>
+    <li><b>Accesibilidad:</b> contraste AA verificado en claro y oscuro (texto, placeholder e íconos), navegación por teclado, un solo anillo de foco visible, cursores correctos.</li>
+    <li><b>Modo cocina:</b> detección de tiempos en todos los pasos del dataset, temporizadores con reloj real (no se desfasan), y el flujo completo de abrir, avanzar, temporizar y salir.</li>
+  </ul>
+  <h3>Limitaciones conocidas</h3>
+  <ul>
+    <li>Pantalla encendida, lectura en voz alta y vibración se probaron en navegador de escritorio, no en un teléfono real.</li>
+    <li>11 de las 41 fotos son aproximadas (un plato parecido, marcado en los créditos).</li>
+    <li>Una prueba de punta a punta falla de forma intermitente (cerca de 1 de cada 150 cargas, solo con muchos navegadores en paralelo); en integración continua se reintenta.</li>
+  </ul>
+  <h3>Créditos</h3>
+  <p class="sec">Fotos de Wikimedia Commons y Pexels con licencias libres (CC0, CC BY, CC BY-SA, Pexels). Autores y licencias en <code>public/fotos/CREDITOS.md</code> y en el enlace del pie de la aplicación.</p>
+</section>
+
+</body>
+</html>

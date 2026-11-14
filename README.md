@@ -40,7 +40,7 @@ curl 'http://localhost:3000/api/recetas?ingredientes=huevo,arroz,tomate'
 
 ```json
 {
-  "total": 11,
+  "total": 22,
   "resultados": [
     { "id": "arroz-con-huevo", "nombre": "Arroz con huevo", "coincidencia": 100, "faltan": [], "tiempo": 15, "...": "..." }
   ]
