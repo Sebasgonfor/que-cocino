@@ -1,0 +1,640 @@
+[
+  {
+    "id": "arroz-con-huevo",
+    "nombre": "Arroz con huevo",
+    "categoria": "almuerzo",
+    "tiempo": 15,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Arroz",
+        "cantidad": "2 tazas cocido"
+      },
+      {
+        "nombre": "Huevo",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "½ unidad",
+        "opcional": true
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "1 cda"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Calienta el arroz en un sartén con un poco de aceite.",
+      "Fríe los huevos aparte con la yema blanda.",
+      "Sirve el arroz y pon los huevos encima."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": "/fotos/arroz-con-huevo.jpg"
+  },
+  {
+    "id": "huevos-pericos",
+    "nombre": "Huevos pericos",
+    "categoria": "desayuno",
+    "tiempo": 10,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Huevo",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "Tomate",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Cebolla larga",
+        "cantidad": "2 tallos"
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "1 cda"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Pica fino el tomate y la cebolla larga.",
+      "Sofríelos 3 minutos en el aceite.",
+      "Agrega los huevos batidos y revuelve hasta que cuajen."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": "/fotos/huevos-pericos.jpg"
+  },
+  {
+    "id": "calentado",
+    "nombre": "Calentado",
+    "categoria": "desayuno",
+    "tiempo": 20,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Arroz",
+        "cantidad": "1 taza cocido"
+      },
+      {
+        "nombre": "Fríjol",
+        "cantidad": "1 taza cocido"
+      },
+      {
+        "nombre": "Huevo",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Arepa",
+        "cantidad": "2 unidades",
+        "opcional": true
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "½ unidad"
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "1 cda"
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla picada.",
+      "Agrega el arroz y los fríjoles y mezcla hasta que estén calientes.",
+      "Sirve con huevo frito y arepa."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": "/fotos/calentado.jpg"
+  },
+  {
+    "id": "arepa-con-queso",
+    "nombre": "Arepa con queso",
+    "categoria": "desayuno",
+    "tiempo": 15,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Harina de maíz",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "Queso",
+        "cantidad": "150 g"
+      },
+      {
+        "nombre": "Mantequilla",
+        "cantidad": "1 cda"
+      },
+      {
+        "nombre": "Agua",
+        "cantidad": "1½ tazas"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "1 cdita"
+      }
+    ],
+    "pasos": [
+      "Mezcla la harina con agua tibia y sal hasta tener una masa suave.",
+      "Forma arepas y ásalas 5 minutos por lado.",
+      "Ábrelas, unta mantequilla y rellena con queso."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "changua",
+    "nombre": "Changua",
+    "categoria": "desayuno",
+    "tiempo": 15,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Leche",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "Agua",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Huevo",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Cebolla larga",
+        "cantidad": "1 tallo"
+      },
+      {
+        "nombre": "Cilantro",
+        "cantidad": "un puñado"
+      },
+      {
+        "nombre": "Pan",
+        "cantidad": "2 calados",
+        "opcional": true
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Hierve la leche con el agua, la cebolla larga y sal.",
+      "Agrega los huevos sin batir y deja que se cocinen 3 minutos.",
+      "Sirve con cilantro picado y el pan en trozos."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": "/fotos/changua.jpg"
+  },
+  {
+    "id": "tostadas-francesas",
+    "nombre": "Tostadas francesas",
+    "categoria": "desayuno",
+    "tiempo": 15,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Pan",
+        "cantidad": "4 tajadas"
+      },
+      {
+        "nombre": "Huevo",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Leche",
+        "cantidad": "½ taza"
+      },
+      {
+        "nombre": "Canela",
+        "cantidad": "1 cdita"
+      },
+      {
+        "nombre": "Mantequilla",
+        "cantidad": "1 cda"
+      },
+      {
+        "nombre": "Azúcar",
+        "cantidad": "1 cda"
+      }
+    ],
+    "pasos": [
+      "Bate el huevo con la leche, la canela y el azúcar.",
+      "Pasa el pan por la mezcla.",
+      "Dóralo en mantequilla 2 minutos por lado."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "patacones",
+    "nombre": "Patacones",
+    "categoria": "snack",
+    "tiempo": 20,
+    "porciones": 3,
+    "ingredientes": [
+      {
+        "nombre": "Plátano verde",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "para freír"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Pela el plátano y córtalo en trozos de 3 cm.",
+      "Fríelos 4 minutos, aplástalos y vuelve a freír hasta que estén crocantes.",
+      "Escurre y sala."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "sandwich-queso-jamon",
+    "nombre": "Sándwich de queso y jamón",
+    "categoria": "snack",
+    "tiempo": 10,
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "nombre": "Pan",
+        "cantidad": "2 tajadas"
+      },
+      {
+        "nombre": "Queso",
+        "cantidad": "2 tajadas"
+      },
+      {
+        "nombre": "Jamón",
+        "cantidad": "2 tajadas"
+      },
+      {
+        "nombre": "Mantequilla",
+        "cantidad": "1 cdita"
+      }
+    ],
+    "pasos": [
+      "Unta mantequilla por fuera del pan.",
+      "Arma el sándwich con queso y jamón.",
+      "Dóralo en el sartén hasta que el queso se derrita."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "arroz-con-pollo",
+    "nombre": "Arroz con pollo",
+    "categoria": "almuerzo",
+    "tiempo": 45,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Arroz",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "Pollo",
+        "cantidad": "500 g"
+      },
+      {
+        "nombre": "Zanahoria",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Arveja",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Pimentón",
+        "cantidad": "½ unidad"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "2 cdas"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Cocina el pollo en agua con sal y desmenúzalo; guarda el caldo.",
+      "Sofríe cebolla y pimentón, agrega zanahoria y arveja.",
+      "Añade el arroz, el pollo y 4 tazas de caldo; cocina tapado 20 minutos."
+    ],
+    "descripcion": "",
+    "dificultad": "media",
+    "imagen": null
+  },
+  {
+    "id": "lentejas",
+    "nombre": "Lentejas guisadas",
+    "categoria": "almuerzo",
+    "tiempo": 40,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Lenteja",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "Tomate",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Zanahoria",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Papa",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Ajo",
+        "cantidad": "2 dientes"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Remoja las lentejas 1 hora y escúrrelas.",
+      "Haz un guiso con tomate, cebolla y ajo.",
+      "Cocina todo con papa y zanahoria en 6 tazas de agua por 30 minutos."
+    ],
+    "descripcion": "",
+    "dificultad": "media",
+    "imagen": null
+  },
+  {
+    "id": "ajiaco",
+    "nombre": "Ajiaco",
+    "categoria": "almuerzo",
+    "tiempo": 90,
+    "porciones": 6,
+    "ingredientes": [
+      {
+        "nombre": "Pollo",
+        "cantidad": "1 kg"
+      },
+      {
+        "nombre": "Papa criolla",
+        "cantidad": "500 g"
+      },
+      {
+        "nombre": "Papa",
+        "cantidad": "1 kg"
+      },
+      {
+        "nombre": "Mazorca",
+        "cantidad": "3 unidades"
+      },
+      {
+        "nombre": "Guascas",
+        "cantidad": "1 manojo"
+      },
+      {
+        "nombre": "Crema de leche",
+        "cantidad": "al servir",
+        "opcional": true
+      },
+      {
+        "nombre": "Alcaparras",
+        "cantidad": "al servir",
+        "opcional": true
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Cocina el pollo con la mazorca en 3 litros de agua.",
+      "Agrega las papas y cocina hasta que la criolla se deshaga.",
+      "Añade las guascas los últimos 10 minutos y sirve con crema y alcaparras."
+    ],
+    "descripcion": "",
+    "dificultad": "media",
+    "imagen": null
+  },
+  {
+    "id": "sudado-de-pollo",
+    "nombre": "Sudado de pollo",
+    "categoria": "cena",
+    "tiempo": 50,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Pollo",
+        "cantidad": "1 kg"
+      },
+      {
+        "nombre": "Papa",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "Tomate",
+        "cantidad": "3 unidades"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Ajo",
+        "cantidad": "2 dientes"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Sofríe tomate, cebolla y ajo hasta tener un guiso espeso.",
+      "Agrega el pollo y las papas con 1 taza de agua.",
+      "Cocina tapado a fuego bajo 35 minutos."
+    ],
+    "descripcion": "",
+    "dificultad": "media",
+    "imagen": null
+  },
+  {
+    "id": "tortilla-de-papa",
+    "nombre": "Tortilla de papa",
+    "categoria": "cena",
+    "tiempo": 30,
+    "porciones": 3,
+    "ingredientes": [
+      {
+        "nombre": "Papa",
+        "cantidad": "3 unidades"
+      },
+      {
+        "nombre": "Huevo",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "½ unidad"
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "½ taza"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Corta la papa y la cebolla en láminas finas y fríelas a fuego bajo.",
+      "Escúrrelas y mézclalas con el huevo batido.",
+      "Cuaja en el sartén y voltea con un plato."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": "/fotos/tortilla-de-papa.jpg"
+  },
+  {
+    "id": "ensalada-de-aguacate",
+    "nombre": "Ensalada de aguacate",
+    "categoria": "cena",
+    "tiempo": 10,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Aguacate",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Tomate",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "½ unidad"
+      },
+      {
+        "nombre": "Limón",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Cilantro",
+        "cantidad": "un puñado"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Pica el aguacate, el tomate y la cebolla en cubos.",
+      "Agrega cilantro, jugo de limón y sal.",
+      "Mezcla con cuidado y sirve de una vez."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "arroz-con-leche",
+    "nombre": "Arroz con leche",
+    "categoria": "postre",
+    "tiempo": 40,
+    "porciones": 6,
+    "ingredientes": [
+      {
+        "nombre": "Arroz",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Leche",
+        "cantidad": "1 litro"
+      },
+      {
+        "nombre": "Canela",
+        "cantidad": "2 astillas"
+      },
+      {
+        "nombre": "Azúcar",
+        "cantidad": "½ taza"
+      },
+      {
+        "nombre": "Uvas pasas",
+        "cantidad": "¼ taza",
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Cocina el arroz en agua con la canela 10 minutos.",
+      "Agrega la leche y el azúcar y cocina a fuego bajo 25 minutos revolviendo.",
+      "Añade las uvas pasas al final."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": "/fotos/arroz-con-leche.jpg"
+  },
+  {
+    "id": "salpicon",
+    "nombre": "Salpicón de frutas",
+    "categoria": "postre",
+    "tiempo": 15,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Banano",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Papaya",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Piña",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Naranja",
+        "cantidad": "3 unidades"
+      }
+    ],
+    "pasos": [
+      "Pica todas las frutas en cubos pequeños.",
+      "Exprime las naranjas y viértelas encima.",
+      "Refrigera 10 minutos antes de servir."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  }
+]
