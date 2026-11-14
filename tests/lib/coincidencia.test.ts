@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buscar } from '@/lib/recetas/coincidencia'
+import { RECETAS } from '@/lib/recetas/datos'
 import type { Receta } from '@/lib/recetas/tipos'
 
 const receta = (id: string, ingredientes: Receta['ingredientes'], tiempo = 10): Receta => ({
@@ -27,7 +28,7 @@ describe('buscar (real data)', () => {
 
   it('returns every recipe sorted by time when no ingredients are given', () => {
     const r = buscar([])
-    expect(r).toHaveLength(16)
+    expect(r).toHaveLength(RECETAS.length)
     expect(r.every(x => x.coincidencia === null && x.faltan.length === 0)).toBe(true)
     expect(r.map(x => x.tiempo)).toEqual([...r.map(x => x.tiempo)].sort((a, b) => a - b))
   })

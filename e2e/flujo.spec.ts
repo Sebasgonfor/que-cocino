@@ -46,7 +46,8 @@ test('an unknown recipe link shows the list and a notice', async ({ page }) => {
   await page.goto('/?receta=pizza')
   await expect(page.getByText('Esa receta ya no está disponible')).toBeVisible()
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(page.locator('[data-receta]')).toHaveCount(16)
+  const { total } = await (await page.request.get('/api/recetas')).json()
+  await expect(page.locator('[data-receta]')).toHaveCount(total)
 })
 
 test('an unknown ingredient shows the empty state', async ({ page }) => {

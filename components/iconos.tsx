@@ -31,8 +31,9 @@ export const IconoLista = icono(<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.0
 export function IconoQuitar({ size = 16, ...props }: Props) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...props}>
-      <circle cx="12" cy="12" r="10" fill="#C7C7CC" />
-      <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#FFFFFF" strokeWidth={2} strokeLinecap="round" />
+      {/* Theme tokens: the old #C7C7CC with white X was 1.7:1 and vanished on dark chips. */}
+      <circle cx="12" cy="12" r="10" fill="var(--secondary)" />
+      <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--surface)" strokeWidth={2.2} strokeLinecap="round" />
     </svg>
   )
 }

@@ -636,5 +636,1096 @@
     "descripcion": "",
     "dificultad": "facil",
     "imagen": null
+  },
+  {
+    "id": "avena-con-banano",
+    "nombre": "Avena con banano",
+    "categoria": "desayuno",
+    "tiempo": 10,
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "nombre": "Avena",
+        "cantidad": "½ taza"
+      },
+      {
+        "nombre": "Leche",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Banano",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Canela",
+        "cantidad": "1 pizca",
+        "opcional": true
+      },
+      {
+        "nombre": "Azúcar",
+        "cantidad": "1 cdta"
+      }
+    ],
+    "pasos": [
+      "Calienta la leche a fuego medio.",
+      "Agrega la avena y cocina 5 minutos revolviendo.",
+      "Sirve con el banano en rodajas y la canela."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "pancakes-de-banano",
+    "nombre": "Pancakes de banano",
+    "categoria": "desayuno",
+    "tiempo": 20,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Banano",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Huevo",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Harina de trigo",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Leche",
+        "cantidad": "¾ taza"
+      },
+      {
+        "nombre": "Miel",
+        "cantidad": "al gusto",
+        "opcional": true
+      },
+      {
+        "nombre": "Mantequilla",
+        "cantidad": "1 cda"
+      }
+    ],
+    "pasos": [
+      "Tritura los bananos con un tenedor.",
+      "Mezcla con los huevos, la leche y la harina hasta tener una masa lisa.",
+      "Derrite la mantequilla en un sartén y cocina cada pancake 2 minutos por lado.",
+      "Sirve con miel."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "yogur-con-frutas",
+    "nombre": "Yogur con frutas",
+    "categoria": "desayuno",
+    "tiempo": 5,
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "nombre": "Yogur",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Fresa",
+        "cantidad": "5 unidades"
+      },
+      {
+        "nombre": "Banano",
+        "cantidad": "½ unidad"
+      },
+      {
+        "nombre": "Avena",
+        "cantidad": "2 cdas",
+        "opcional": true
+      },
+      {
+        "nombre": "Miel",
+        "cantidad": "1 cda",
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Lava y corta las fresas y el banano.",
+      "Sirve el yogur y pon encima la fruta, la avena y la miel."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "huevos-rancheros",
+    "nombre": "Huevos rancheros",
+    "categoria": "desayuno",
+    "tiempo": 20,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Huevo",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "Tortilla de maíz",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "Salsa de tomate",
+        "cantidad": "½ taza"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "½ unidad"
+      },
+      {
+        "nombre": "Pimentón",
+        "cantidad": "½ unidad"
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "2 cdas"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Sofríe la cebolla y el pimentón picados 4 minutos.",
+      "Agrega la salsa de tomate y cocina 5 minutos más.",
+      "Calienta las tortillas en un sartén seco 1 minuto por lado.",
+      "Fríe los huevos y sírvelos sobre las tortillas con la salsa."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "chocolate-con-queso",
+    "nombre": "Chocolate con queso",
+    "categoria": "desayuno",
+    "tiempo": 10,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Chocolate",
+        "cantidad": "2 pastillas"
+      },
+      {
+        "nombre": "Leche",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "Queso",
+        "cantidad": "2 tajadas"
+      },
+      {
+        "nombre": "Pan",
+        "cantidad": "2 unidades",
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Calienta la leche con el chocolate a fuego medio.",
+      "Bate hasta que espume y hierva, unos 6 minutos.",
+      "Sirve con el queso en trozos dentro de la taza."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "espaguetis-a-la-bolonesa",
+    "nombre": "Espaguetis a la boloñesa",
+    "categoria": "almuerzo",
+    "tiempo": 35,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Pasta",
+        "cantidad": "400 g"
+      },
+      {
+        "nombre": "Carne molida",
+        "cantidad": "400 g"
+      },
+      {
+        "nombre": "Salsa de tomate",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Ajo",
+        "cantidad": "2 dientes"
+      },
+      {
+        "nombre": "Orégano",
+        "cantidad": "1 cdta",
+        "opcional": true
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "2 cdas"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Cocina la pasta en agua con sal 10 minutos y escúrrela.",
+      "Sofríe la cebolla y el ajo picados 3 minutos.",
+      "Agrega la carne y dórala 8 minutos.",
+      "Añade la salsa de tomate y el orégano y cocina 10 minutos.",
+      "Mezcla con la pasta y sirve."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "arroz-con-atun",
+    "nombre": "Arroz con atún",
+    "categoria": "almuerzo",
+    "tiempo": 25,
+    "porciones": 3,
+    "ingredientes": [
+      {
+        "nombre": "Arroz",
+        "cantidad": "2 tazas cocido"
+      },
+      {
+        "nombre": "Atún",
+        "cantidad": "1 lata"
+      },
+      {
+        "nombre": "Arveja",
+        "cantidad": "½ taza"
+      },
+      {
+        "nombre": "Zanahoria",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "½ unidad"
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "1 cda"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Pica la cebolla y la zanahoria en cubos pequeños.",
+      "Sofríelas con la arveja 5 minutos.",
+      "Agrega el atún escurrido y el arroz y mezcla 4 minutos a fuego medio."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "sancocho-de-pollo",
+    "nombre": "Sancocho de pollo",
+    "categoria": "almuerzo",
+    "tiempo": 75,
+    "porciones": 6,
+    "ingredientes": [
+      {
+        "nombre": "Pollo",
+        "cantidad": "1 kg"
+      },
+      {
+        "nombre": "Papa",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "Yuca",
+        "cantidad": "500 g"
+      },
+      {
+        "nombre": "Plátano verde",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Mazorca",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Cebolla larga",
+        "cantidad": "2 tallos"
+      },
+      {
+        "nombre": "Cilantro",
+        "cantidad": "1 manojo"
+      },
+      {
+        "nombre": "Agua",
+        "cantidad": "3 litros"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Cocina el pollo con la cebolla larga en el agua 25 minutos.",
+      "Agrega el plátano y la mazorca en trozos y cocina 15 minutos.",
+      "Añade la yuca y la papa y cocina 25 minutos más.",
+      "Sirve con cilantro picado."
+    ],
+    "descripcion": "",
+    "dificultad": "media",
+    "imagen": null
+  },
+  {
+    "id": "carne-en-bistec",
+    "nombre": "Carne en bistec",
+    "categoria": "almuerzo",
+    "tiempo": 35,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Carne de res",
+        "cantidad": "600 g"
+      },
+      {
+        "nombre": "Tomate",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Ajo",
+        "cantidad": "2 dientes"
+      },
+      {
+        "nombre": "Comino",
+        "cantidad": "1 pizca",
+        "opcional": true
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "2 cdas"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Adoba la carne con ajo, comino y sal.",
+      "Dórala en el aceite 3 minutos por lado y sácala.",
+      "En el mismo sartén sofríe la cebolla y el tomate en julianas 5 minutos.",
+      "Regresa la carne, tapa y cocina 15 minutos a fuego bajo."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "frijoles-con-platano",
+    "nombre": "Fríjoles con plátano",
+    "categoria": "almuerzo",
+    "tiempo": 90,
+    "porciones": 6,
+    "ingredientes": [
+      {
+        "nombre": "Fríjol",
+        "cantidad": "500 g"
+      },
+      {
+        "nombre": "Plátano verde",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Zanahoria",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Tomate",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Cebolla larga",
+        "cantidad": "2 tallos"
+      },
+      {
+        "nombre": "Ajo",
+        "cantidad": "2 dientes"
+      },
+      {
+        "nombre": "Agua",
+        "cantidad": "2 litros"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Remoja los fríjoles desde la noche anterior.",
+      "Cocínalos en el agua con la zanahoria 60 minutos.",
+      "Agrega el plátano en trozos pequeños y cocina 15 minutos.",
+      "Sofríe tomate, cebolla y ajo 5 minutos y agrégalo a los fríjoles."
+    ],
+    "descripcion": "",
+    "dificultad": "media",
+    "imagen": null
+  },
+  {
+    "id": "pasta-con-atun",
+    "nombre": "Pasta con atún",
+    "categoria": "almuerzo",
+    "tiempo": 20,
+    "porciones": 3,
+    "ingredientes": [
+      {
+        "nombre": "Pasta",
+        "cantidad": "300 g"
+      },
+      {
+        "nombre": "Atún",
+        "cantidad": "1 lata"
+      },
+      {
+        "nombre": "Salsa de tomate",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "½ unidad"
+      },
+      {
+        "nombre": "Queso",
+        "cantidad": "al gusto",
+        "opcional": true
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "1 cda"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Cocina la pasta en agua con sal 10 minutos.",
+      "Sofríe la cebolla 3 minutos y agrega el atún y la salsa.",
+      "Cocina 5 minutos, mezcla con la pasta y sirve con queso."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "crema-de-ahuyama",
+    "nombre": "Crema de ahuyama",
+    "categoria": "almuerzo",
+    "tiempo": 30,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Ahuyama",
+        "cantidad": "800 g"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Ajo",
+        "cantidad": "1 diente"
+      },
+      {
+        "nombre": "Leche",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Crema de leche",
+        "cantidad": "3 cdas",
+        "opcional": true
+      },
+      {
+        "nombre": "Agua",
+        "cantidad": "3 tazas"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Cocina la ahuyama en cubos con la cebolla y el ajo en el agua 20 minutos.",
+      "Licúa con la leche hasta que quede suave.",
+      "Calienta 3 minutos más y sirve con crema de leche."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "pollo-al-horno",
+    "nombre": "Pollo al horno con papas",
+    "categoria": "almuerzo",
+    "tiempo": 60,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Pollo",
+        "cantidad": "4 presas"
+      },
+      {
+        "nombre": "Papa",
+        "cantidad": "6 unidades"
+      },
+      {
+        "nombre": "Ajo",
+        "cantidad": "3 dientes"
+      },
+      {
+        "nombre": "Limón",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Orégano",
+        "cantidad": "1 cdta",
+        "opcional": true
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "3 cdas"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Precalienta el horno a 200 °C.",
+      "Adoba el pollo con ajo, limón, orégano, aceite y sal.",
+      "Pon el pollo y las papas en mitades en una bandeja.",
+      "Hornea 45 minutos, volteando a la mitad."
+    ],
+    "descripcion": "",
+    "dificultad": "media",
+    "imagen": null
+  },
+  {
+    "id": "ensalada-de-pollo",
+    "nombre": "Ensalada de pollo",
+    "categoria": "cena",
+    "tiempo": 20,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Lechuga",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Pollo",
+        "cantidad": "1 pechuga"
+      },
+      {
+        "nombre": "Tomate",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Queso",
+        "cantidad": "50 g",
+        "opcional": true
+      },
+      {
+        "nombre": "Limón",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "2 cdas"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Cocina la pechuga a la plancha 6 minutos por lado y córtala en tiras.",
+      "Lava y corta la lechuga y el tomate.",
+      "Mezcla todo con limón, aceite y sal."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "tacos-de-carne",
+    "nombre": "Tacos de carne",
+    "categoria": "cena",
+    "tiempo": 25,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Carne molida",
+        "cantidad": "400 g"
+      },
+      {
+        "nombre": "Tortilla de maíz",
+        "cantidad": "8 unidades"
+      },
+      {
+        "nombre": "Tomate",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Aguacate",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Limón",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Comino",
+        "cantidad": "1 pizca",
+        "opcional": true
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Dora la carne con la mitad de la cebolla y el comino 10 minutos.",
+      "Pica el tomate, el resto de la cebolla y el aguacate.",
+      "Calienta las tortillas 1 minuto por lado.",
+      "Arma los tacos y termina con limón."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "sopa-de-verduras",
+    "nombre": "Sopa de verduras",
+    "categoria": "cena",
+    "tiempo": 35,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Zanahoria",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Papa",
+        "cantidad": "3 unidades"
+      },
+      {
+        "nombre": "Arveja",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "Ahuyama",
+        "cantidad": "200 g"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Ajo",
+        "cantidad": "1 diente"
+      },
+      {
+        "nombre": "Agua",
+        "cantidad": "2 litros"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Pica todas las verduras en cubos.",
+      "Sofríe la cebolla y el ajo 3 minutos.",
+      "Agrega el agua y las verduras y cocina 25 minutos."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "omelet-de-champinones",
+    "nombre": "Omelet de champiñones",
+    "categoria": "cena",
+    "tiempo": 12,
+    "porciones": 1,
+    "ingredientes": [
+      {
+        "nombre": "Huevo",
+        "cantidad": "3 unidades"
+      },
+      {
+        "nombre": "Champiñón",
+        "cantidad": "100 g"
+      },
+      {
+        "nombre": "Queso",
+        "cantidad": "2 tajadas"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "¼ unidad",
+        "opcional": true
+      },
+      {
+        "nombre": "Mantequilla",
+        "cantidad": "1 cdta"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Saltea los champiñones en la mantequilla 4 minutos.",
+      "Bate los huevos con sal y viértelos en el sartén.",
+      "Cocina 3 minutos, agrega el queso y dobla el omelet."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "pescado-al-ajillo",
+    "nombre": "Pescado al ajillo",
+    "categoria": "cena",
+    "tiempo": 25,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Pescado",
+        "cantidad": "2 filetes"
+      },
+      {
+        "nombre": "Ajo",
+        "cantidad": "4 dientes"
+      },
+      {
+        "nombre": "Limón",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Mantequilla",
+        "cantidad": "2 cdas"
+      },
+      {
+        "nombre": "Cilantro",
+        "cantidad": "al gusto",
+        "opcional": true
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Sazona el pescado con sal y limón.",
+      "Dora el ajo en láminas en la mantequilla 2 minutos.",
+      "Cocina el pescado 4 minutos por lado bañándolo con la mantequilla."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "salchipapas",
+    "nombre": "Salchipapas",
+    "categoria": "snack",
+    "tiempo": 25,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Papa",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "Salchicha",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "Salsa de tomate",
+        "cantidad": "al gusto",
+        "opcional": true
+      },
+      {
+        "nombre": "Mayonesa",
+        "cantidad": "al gusto",
+        "opcional": true
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Corta las papas en bastones y sécalas bien.",
+      "Fríelas en aceite caliente 8 minutos.",
+      "Fríe las salchichas en rodajas 3 minutos.",
+      "Sirve con las salsas."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "empanadas-de-carne",
+    "nombre": "Empanadas de carne",
+    "categoria": "snack",
+    "tiempo": 60,
+    "porciones": 6,
+    "ingredientes": [
+      {
+        "nombre": "Harina de maíz",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "Carne molida",
+        "cantidad": "300 g"
+      },
+      {
+        "nombre": "Papa",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Cebolla larga",
+        "cantidad": "1 tallo"
+      },
+      {
+        "nombre": "Tomate",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Aceite",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "Agua",
+        "cantidad": "1½ tazas"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Cocina las papas 20 minutos y machácalas.",
+      "Sofríe la carne con cebolla larga y tomate 10 minutos y mézclala con la papa.",
+      "Amasa la harina con el agua tibia y sal.",
+      "Rellena discos de masa, ciérralos y fríelos 5 minutos."
+    ],
+    "descripcion": "",
+    "dificultad": "media",
+    "imagen": null
+  },
+  {
+    "id": "guacamole-con-totopos",
+    "nombre": "Guacamole con totopos",
+    "categoria": "snack",
+    "tiempo": 15,
+    "porciones": 4,
+    "ingredientes": [
+      {
+        "nombre": "Aguacate",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Tomate",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Cebolla",
+        "cantidad": "½ unidad"
+      },
+      {
+        "nombre": "Limón",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Cilantro",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "Tortilla de maíz",
+        "cantidad": "6 unidades"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Corta las tortillas en triángulos y tuéstalas en el horno 8 minutos.",
+      "Machaca el aguacate con limón y sal.",
+      "Agrega tomate, cebolla y cilantro picados."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "sandwich-de-atun",
+    "nombre": "Sándwich de atún",
+    "categoria": "snack",
+    "tiempo": 10,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Pan",
+        "cantidad": "4 tajadas"
+      },
+      {
+        "nombre": "Atún",
+        "cantidad": "1 lata"
+      },
+      {
+        "nombre": "Mayonesa",
+        "cantidad": "2 cdas"
+      },
+      {
+        "nombre": "Lechuga",
+        "cantidad": "2 hojas"
+      },
+      {
+        "nombre": "Tomate",
+        "cantidad": "½ unidad",
+        "opcional": true
+      }
+    ],
+    "pasos": [
+      "Mezcla el atún escurrido con la mayonesa.",
+      "Arma los sándwiches con lechuga y tomate."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "mango-biche-con-limon",
+    "nombre": "Mango biche con limón",
+    "categoria": "snack",
+    "tiempo": 5,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Mango",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Limón",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "Sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "pasos": [
+      "Pela el mango y córtalo en tiras.",
+      "Sírvelo con limón y sal."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "fresas-con-crema",
+    "nombre": "Fresas con crema",
+    "categoria": "postre",
+    "tiempo": 10,
+    "porciones": 2,
+    "ingredientes": [
+      {
+        "nombre": "Fresa",
+        "cantidad": "250 g"
+      },
+      {
+        "nombre": "Crema de leche",
+        "cantidad": "½ taza"
+      },
+      {
+        "nombre": "Azúcar",
+        "cantidad": "2 cdas"
+      }
+    ],
+    "pasos": [
+      "Lava y parte las fresas.",
+      "Bate la crema con el azúcar 3 minutos y sirve encima."
+    ],
+    "descripcion": "",
+    "dificultad": "facil",
+    "imagen": null
+  },
+  {
+    "id": "torta-de-banano",
+    "nombre": "Torta de banano",
+    "categoria": "postre",
+    "tiempo": 60,
+    "porciones": 8,
+    "ingredientes": [
+      {
+        "nombre": "Banano",
+        "cantidad": "3 unidades"
+      },
+      {
+        "nombre": "Harina de trigo",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "Huevo",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "Mantequilla",
+        "cantidad": "100 g"
+      },
+      {
+        "nombre": "Canela",
+        "cantidad": "1 cdta",
+        "opcional": true
+      },
+      {
+        "nombre": "Azúcar",
+        "cantidad": "¾ taza"
+      }
+    ],
+    "pasos": [
+      "Precalienta el horno a 180 °C.",
+      "Bate la mantequilla con el azúcar y los huevos.",
+      "Agrega el banano machacado, la harina y la canela.",
+      "Hornea en un molde engrasado 45 minutos."
+    ],
+    "descripcion": "",
+    "dificultad": "media",
+    "imagen": null
   }
 ]

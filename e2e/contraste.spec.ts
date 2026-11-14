@@ -27,6 +27,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
     test('input placeholder passes AA against the field', async ({ page }) => {
       await page.goto('/')
+      await expect(page.getByRole('combobox')).toBeVisible()
       const ratio = await contraste(page, '[role=combobox]', { pseudo: '::placeholder', fondoDe: 'div:has(> [role=combobox])' })
       expect(ratio).toBeGreaterThanOrEqual(4.5)
     })
@@ -95,3 +96,31 @@ test('the search field shows one soft focus ring, not two outlines', async ({ pa
   expect(estilos.campo).toBe('none')
   expect(estilos.halo).not.toBe('none')
 })
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`chip remove icon has 3:1 contrast in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme })
+    await page.goto('/?ingredientes=Arroz')
+    const icono = page.locator('button[aria-label="Quitar Arroz"] svg').last()
+    await expect(icono).toBeVisible()
+    const [xVsCirculo, circuloVsChip] = await icono.evaluate(svg => {
+      const lum = (c: string) => {
+        const [r, g, b] = (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number).map(v => {
+          const s = v / 255
+          return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+        })
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+      }
+      const ratio = (a: string, b: string) => {
+        const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m)
+        return (x + 0.05) / (y + 0.05)
+      }
+      const circulo = getComputedStyle(svg.querySelector('circle')!).fill
+      const x = getComputedStyle(svg.querySelector('path')!).stroke
+      const chip = getComputedStyle(svg.closest('button')!).backgroundColor
+      return [ratio(x, circulo), ratio(circulo, chip)]
+    })
+    expect(xVsCirculo).toBeGreaterThanOrEqual(3)
+    expect(circuloVsChip).toBeGreaterThanOrEqual(3)
+  })
+}

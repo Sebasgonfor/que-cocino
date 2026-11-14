@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { GET as listar } from '@/app/api/recetas/route'
 import { GET as detalle } from '@/app/api/recetas/[id]/route'
+import { RECETAS } from '@/lib/recetas/datos'
 
 const pedir = (qs: string) => listar(new Request(`http://localhost/api/recetas${qs}`))
 const porId = (id: string) => detalle(new Request(`http://localhost/api/recetas/${id}`), { params: Promise.resolve({ id }) })
@@ -23,7 +24,7 @@ describe('GET /api/recetas', () => {
 
   it('returns the whole list when ingredientes is missing', async () => {
     const body = await (await pedir('')).json()
-    expect(body.total).toBe(16)
+    expect(body.total).toBe(RECETAS.length)
   })
 
   it('rejects an ingredientes value longer than 500 characters', async () => {
