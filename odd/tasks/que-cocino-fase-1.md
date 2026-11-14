@@ -15,7 +15,7 @@
 | T2 | Lógica de coincidencia | inline | hecho | 7bcb5d3, npm test 15/15 |
 | T3 | API de recetas y errores | inline | hecho | 185ee70, npm test 23/23 + tsc ok |
 | T4 | Sistema visual estilo Apple | inline | hecho | ver ledger; lint+tsc ok, verificado en navegador 1280 claro / 375 oscuro |
-| T5 | Búsqueda, estados y animaciones | inline | pendiente | |
+| T5 | Búsqueda, estados y animaciones | inline | hecho | ver ledger; npm test 30/30, verificado en navegador (100/67/50/33, quinoa vacío, 375 px sin scroll) |
 | T6 | Detalle de receta | inline | pendiente | |
 | T7 | E2E, calidad y README | inline | pendiente | |
 
