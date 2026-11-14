@@ -10,7 +10,7 @@ import { AnilloCoincidencia } from './AnilloCoincidencia'
 import { FotoReceta } from './FotoReceta'
 import { IconoCerrar, IconoCheck, IconoCompartir, IconoCorazon, IconoPlay, IconoTemporizador } from './iconos'
 
-type Props = { receta: Receta; ingredientes: string[]; onCerrar: () => void; onAviso?: (mensaje: string) => void }
+type Props = { receta: Receta; ingredientes: string[]; onCerrar: () => void; onEmpezar: () => void; onAviso?: (mensaje: string) => void }
 
 const ORDEN: EstadoIngrediente[] = ['tienes', 'falta', 'opcional', 'basico']
 const ETIQUETA: Record<EstadoIngrediente, string> = { tienes: 'Tienes', falta: 'Te falta', opcional: 'Opcional', basico: 'Básico' }
@@ -40,9 +40,8 @@ function BotonPronto({ etiqueta, children, className }: { etiqueta: string; chil
   )
 }
 
-export function DetalleReceta({ receta, ingredientes, onCerrar, onAviso }: Props) {
+export function DetalleReceta({ receta, ingredientes, onCerrar, onEmpezar, onAviso }: Props) {
   const titulo = useRef<HTMLHeadingElement>(null)
-  const pasos = useRef<HTMLOListElement>(null)
   const [copiado, setCopiado] = useState(false)
 
   const tengo = canonizar(ingredientes, new Set(receta.ingredientes.map(g => norm(g.nombre))))
@@ -154,9 +153,9 @@ export function DetalleReceta({ receta, ingredientes, onCerrar, onAviso }: Props
                   ))}
                 </ul>
               </section>
-              <section className="flex scroll-mt-6 flex-col gap-2">
+              <section className="flex flex-col gap-2">
                 <h3 id="pasos-titulo" className="ml-4 text-[13px] uppercase tracking-[0.04em] text-secondary">Pasos</h3>
-                <ol ref={pasos} aria-label="Pasos" tabIndex={-1} className="scroll-mt-6 overflow-hidden rounded-[14px] bg-surface focus:outline-none">
+                <ol aria-label="Pasos" className="overflow-hidden rounded-[14px] bg-surface">
                   {receta.pasos.map((p, i) => (
                     <li key={i} className="flex gap-3 border-b border-separator px-4 py-3.5 last:border-b-0">
                       <span className={`grid size-[26px] flex-none place-items-center rounded-full text-[14px] font-bold ${i === 0 ? 'bg-accent text-white' : 'bg-separator text-text'}`}>{i + 1}</span>
@@ -171,10 +170,7 @@ export function DetalleReceta({ receta, ingredientes, onCerrar, onAviso }: Props
           <div className="glass sticky bottom-[calc(16px+env(safe-area-inset-bottom))] mx-auto -mt-24 mb-4 flex w-fit gap-2.5 rounded-full p-2">
             <button
               type="button"
-              onClick={() => {
-                pasos.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                pasos.current?.focus({ preventScroll: true })
-              }}
+              onClick={onEmpezar}
               className="flex h-12 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-5 text-[17px] font-semibold text-white transition-transform duration-200 ease-apple active:scale-95 sm:px-6"
             >
               <IconoPlay size={18} />

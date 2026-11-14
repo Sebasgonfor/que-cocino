@@ -70,7 +70,7 @@ export function PantallaRecetas() {
   return (
     <MotionConfig reducedMotion="user">
       <Aviso mensaje={aviso} onOcultar={ocultarAviso} />
-      {detalle && <DetalleReceta key={detalle.id} receta={detalle} ingredientes={ingredientes} onCerrar={cerrar} onAviso={setAviso} />}
+      {detalle && <DetalleReceta key={detalle.id} receta={detalle} ingredientes={ingredientes} onCerrar={cerrar} onEmpezar={() => router.push(`/cocinar/${encodeURIComponent(detalle.id)}`)} onAviso={setAviso} />}
       <BuscadorIngredientes ingredientes={ingredientes} onCambiar={cambiar} />
       <section aria-label="Recetas" aria-live="polite" aria-busy={actualizando} className="flex flex-col gap-5 sm:gap-7">
         {estado === 'cargando' ? (
