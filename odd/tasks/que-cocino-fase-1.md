@@ -13,8 +13,8 @@
 |----|-------|------|--------|-----------|
 | T1 | Base desplegada: Next, CI, /api/ingredientes | inline (plan detallado, 1 escritor) | hecho (deploy Vercel pendiente: login del usuario) | 6004c3c, npm test 2/2 |
 | T2 | Lógica de coincidencia | inline | hecho | 7bcb5d3, npm test 15/15 |
-| T3 | API de recetas y errores | inline | hecho | a6fbd56, npm test 23/23 + tsc ok |
-| T4 | Sistema visual estilo Apple | inline | pendiente | |
+| T3 | API de recetas y errores | inline | hecho | 185ee70, npm test 23/23 + tsc ok |
+| T4 | Sistema visual estilo Apple | inline | hecho | ver ledger; lint+tsc ok, verificado en navegador 1280 claro / 375 oscuro |
 | T5 | Búsqueda, estados y animaciones | inline | pendiente | |
 | T6 | Detalle de receta | inline | pendiente | |
 | T7 | E2E, calidad y README | inline | pendiente | |
