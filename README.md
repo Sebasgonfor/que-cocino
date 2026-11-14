@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ¿Qué cocino?
 
-## Getting Started
+Dime qué tienes en la nevera y te digo qué cocinar. Escribe los ingredientes que tienes y la app te muestra las recetas ordenadas por cuánto de cada una ya puedes hacer, qué te falta y cómo prepararla.
 
-First, run the development server:
+Proyecto de la Formativa No1 de Desarrollo Web: una **API REST de consulta** y un **frontend que la consume**, en un solo proyecto Next.js.
+
+- **Demo:** _pendiente (enlace de Vercel)_
+- **Stack:** Next.js 16 (App Router y Route Handlers), React 19, TypeScript, Tailwind CSS 4, Motion, Radix Dialog, Vitest, Playwright.
+
+## Cómo correrlo
+
+Necesitas Node 22 (ver `.nvmrc`).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Todas las respuestas son JSON. Los ingredientes no distinguen mayúsculas, tildes ni plural (`HUEVOS` = `huevo`). Sal, pimienta, aceite, agua y azúcar se asumen y no cuentan.
 
-## Learn More
+### `GET /api/recetas?ingredientes=a,b,c`
 
-To learn more about Next.js, take a look at the following resources:
+Recetas que puedes cocinar, ordenadas por coincidencia (más alta primero), luego por menos ingredientes faltantes y luego por menor tiempo. Las de 0 % no aparecen. Sin `ingredientes` devuelve todas, ordenadas por tiempo y con `coincidencia: null`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+curl 'http://localhost:3000/api/recetas?ingredientes=huevo,arroz,tomate'
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```json
+{
+  "total": 11,
+  "resultados": [
+    { "id": "arroz-con-huevo", "nombre": "Arroz con huevo", "coincidencia": 100, "faltan": [], "tiempo": 15, "...": "..." }
+  ]
+}
+```
 
-## Deploy on Vercel
+Límites: máximo 500 caracteres y 20 ingredientes.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### `GET /api/recetas/:id`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Una receta completa con ingredientes (cantidad, opcional) y pasos.
+
+```bash
+curl http://localhost:3000/api/recetas/arroz-con-huevo
+```
+
+### `GET /api/ingredientes?q=texto`
+
+Lista ordenada de ingredientes conocidos (sin básicos). `q` filtra por texto.
+
+```bash
+curl 'http://localhost:3000/api/ingredientes?q=ceb'
+```
+
+```json
+["Cebolla", "Cebolla larga"]
+```
+
+### Errores
+
+Siempre con la misma forma:
+
+```json
+{ "error": { "codigo": "NO_ENCONTRADO", "mensaje": "No existe una receta con id 'pizza'." } }
+```
+
+| Código | HTTP | Cuándo |
+|---|---|---|
+| `PARAMETRO_INVALIDO` | 400 | `ingredientes` pasa de 500 caracteres o de 20 elementos |
+| `NO_ENCONTRADO` | 404 | La receta no existe |
+
+## Pruebas
+
+```bash
+npm test          # unitarias e integración de la API (Vitest)
+npm run e2e       # flujo completo en el navegador (Playwright, compila y arranca la app)
+npm run lint
+npx tsc --noEmit
+```
+
+El CI de GitHub Actions corre lint, tipos, pruebas, build y e2e en cada push.
+
+## Estructura
+
+```
+app/api/        Route Handlers (el backend)
+lib/recetas/    Lógica de coincidencia y normalización (funciones puras, con pruebas)
+data/           recetas.json (16 recetas)
+components/     Interfaz
+hooks/          useRecetas (búsqueda con debounce y cancelación), useRecetaUrl
+e2e/            Pruebas de Playwright
+```
+
+## Créditos
+
+Las fotos de `public/fotos/` tienen licencias libres. Autores y licencias en [`public/fotos/CREDITOS.md`](public/fotos/CREDITOS.md).

@@ -2,7 +2,7 @@ import { IconoBuscar, IconoQuitar } from './iconos'
 
 export function Esqueletos() {
   return (
-    <div aria-busy="true" aria-label="Cargando recetas" className="flex flex-col gap-5 sm:gap-7">
+    <div role="status" aria-busy="true" aria-label="Cargando recetas" className="flex flex-col gap-5 sm:gap-7">
       <div className="h-[230px] animate-pulse rounded-card bg-fill sm:h-[380px] sm:rounded-hero" />
       <div className="grid grid-cols-2 gap-3 sm:gap-[18px] lg:grid-cols-4">
         {Array.from({ length: 6 }, (_, i) => (

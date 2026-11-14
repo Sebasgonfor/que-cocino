@@ -17,7 +17,7 @@
 | T4 | Sistema visual estilo Apple | inline | hecho | ver ledger; lint+tsc ok, verificado en navegador 1280 claro / 375 oscuro |
 | T5 | Búsqueda, estados y animaciones | inline | hecho | ver ledger; npm test 30/30, verificado en navegador (100/67/50/33, quinoa vacío, 375 px sin scroll) |
 | T6 | Detalle de receta | inline | hecho | ver ledger; npm test 36/36, verificado en navegador (abrir, Back, deep link, ?receta=pizza) |
-| T7 | E2E, calidad y README | inline | pendiente | |
+| T7 | E2E, calidad y README | inline | hecho salvo Vercel/Lighthouse en Vercel | ver ledger; vitest 37/37, playwright 5/5, Lighthouse local móvil: Perf 81-85, A11y 100, BP 100 |
 
 Ruta: el usuario eligió ejecución nativa; el plan ya resuelve diseño e interfaces, por eso no se delega escritura.
 

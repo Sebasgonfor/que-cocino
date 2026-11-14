@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Resultado } from '@/lib/recetas/coincidencia'
 
 export type EstadoRecetas = 'cargando' | 'listo' | 'error'
@@ -14,9 +14,13 @@ export function useRecetas(ingredientes: string[]) {
   const [actualizando, setActualizando] = useState(false)
   const [intento, setIntento] = useState(0)
 
+  // Debounce is for typing; the first load should not wait.
+  const primera = useRef(true)
+
   useEffect(() => {
     const control = new AbortController()
     const espera = setTimeout(async () => {
+      primera.current = false
       setActualizando(true)
       setEstado(e => (e === 'error' ? 'cargando' : e))
       try {
@@ -31,7 +35,7 @@ export function useRecetas(ingredientes: string[]) {
         setEstado('error')
       }
       setActualizando(false)
-    }, ESPERA_MS)
+    }, primera.current ? 0 : ESPERA_MS)
     return () => {
       clearTimeout(espera)
       control.abort()

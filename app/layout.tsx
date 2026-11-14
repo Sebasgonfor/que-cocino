@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <main className="flex flex-col gap-5 sm:gap-7">{children}</main>
           <footer className="pt-6 text-[13px] text-secondary">
             Fotos con licencia libre.{' '}
-            <a href="/fotos/CREDITOS.md" className="text-link underline-offset-2 hover:underline">
+            <a href="/fotos/CREDITOS.md" className="text-link underline underline-offset-2">
               Ver créditos y licencias
             </a>
           </footer>

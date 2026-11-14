@@ -17,7 +17,7 @@ export function RecetaDestacada({ receta, onAbrir }: { receta: Resultado; onAbri
       <FotoReceta receta={receta} prioridad sizes="(min-width: 1100px) 1100px, 100vw" className="absolute inset-0" />
       <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_35%,rgba(0,0,0,0.66)_100%)]" />
       {receta.coincidencia !== null && (
-        <span className={`absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold sm:left-5 sm:top-5 sm:px-3.5 sm:py-2 sm:text-[14px] ${completa ? 'text-[#248A3D]' : 'text-[#1D1D1F]'}`}>
+        <span className={`absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold sm:left-5 sm:top-5 sm:px-3.5 sm:py-2 sm:text-[14px] ${completa ? 'text-[#1E7B34]' : 'text-[#1D1D1F]'}`}>
           {completa ? <><IconoCheck size={14} />Tienes todo</> : `${receta.coincidencia}% · te falta ${receta.faltan.length}`}
         </span>
       )}

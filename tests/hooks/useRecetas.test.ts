@@ -23,22 +23,33 @@ const avanzar = (ms: number) => act(async () => { await vi.advanceTimersByTimeAs
 const resolver = (i: number, r: Response) => act(async () => { pendientes[i].resolver(r) })
 
 describe('useRecetas', () => {
-  it('waits 250 ms before asking the API', async () => {
+  it('asks the API right away on the first render', async () => {
     renderHook(() => useRecetas(['huevo']))
-    await avanzar(200)
-    expect(fetch).not.toHaveBeenCalled()
-    await avanzar(60)
+    await avanzar(0)
     expect(fetch).toHaveBeenCalledTimes(1)
     expect(decodeURIComponent(pendientes[0].url)).toContain('ingredientes=huevo')
   })
 
+  it('waits 250 ms after a change before asking again', async () => {
+    const { rerender } = renderHook(({ v }) => useRecetas(v), { initialProps: { v: ['huevo'] } })
+    await avanzar(0)
+    rerender({ v: ['arroz'] })
+    await avanzar(200)
+    expect(fetch).toHaveBeenCalledTimes(1)
+    await avanzar(60)
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(decodeURIComponent(pendientes[1].url)).toContain('ingredientes=arroz')
+  })
+
   it('only asks once for fast consecutive changes', async () => {
     const { rerender } = renderHook(({ v }) => useRecetas(v), { initialProps: { v: ['huevo'] } })
-    await avanzar(100)
+    await avanzar(0)
     rerender({ v: ['huevo', 'arroz'] })
+    await avanzar(100)
+    rerender({ v: ['huevo', 'arroz', 'tomate'] })
     await avanzar(260)
-    expect(fetch).toHaveBeenCalledTimes(1)
-    expect(decodeURIComponent(pendientes[0].url)).toContain('ingredientes=huevo,arroz')
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(decodeURIComponent(pendientes[1].url)).toContain('ingredientes=huevo,arroz,tomate')
   })
 
   it('goes from cargando to listo with the results', async () => {
