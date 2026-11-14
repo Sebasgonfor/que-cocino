@@ -1,6 +1,7 @@
 'use client'
 
 import type { Resultado } from '@/lib/recetas/coincidencia'
+import { faltanCorto } from '@/lib/recetas/textos'
 import { AnilloCoincidencia } from './AnilloCoincidencia'
 import { FotoReceta } from './FotoReceta'
 
@@ -8,7 +9,7 @@ export const detalleCorto = (r: Resultado) =>
   r.coincidencia === null
     ? `${r.tiempo} min · ${r.porciones} porciones`
     : r.faltan.length
-      ? `${r.tiempo} min · Falta ${r.faltan.map(f => f.toLowerCase()).join(', ')}`
+      ? `${r.tiempo} min · ${faltanCorto(r.faltan)}`
       : `${r.tiempo} min · Tienes todo`
 
 export function TarjetaReceta({ receta, onAbrir }: { receta: Resultado; onAbrir: (id: string) => void }) {

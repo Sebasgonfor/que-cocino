@@ -1,0 +1,14 @@
+import { describe, expect, it } from 'vitest'
+import { faltanCorto, faltanCuenta } from '@/lib/recetas/textos'
+
+describe('Spanish plural copy', () => {
+  it('counts missing ingredients with the right verb', () => {
+    expect(faltanCuenta(1)).toBe('te falta 1')
+    expect(faltanCuenta(2)).toBe('te faltan 2')
+  })
+
+  it('lists missing ingredients with the right verb', () => {
+    expect(faltanCorto(['Cebolla larga'])).toBe('Falta cebolla larga')
+    expect(faltanCorto(['Papa', 'Cebolla'])).toBe('Faltan papa, cebolla')
+  })
+})

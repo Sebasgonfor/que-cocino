@@ -22,4 +22,4 @@
 Ruta: el usuario eligió ejecución nativa; el plan ya resuelve diseño e interfaces, por eso no se delega escritura.
 
 ## Siguiente paso
-T4.
+Revisión final de toda la rama (revisor fresco), una pasada de correcciones Critical/Important, luego cerrar la rama. Pendiente del usuario: Vercel + Lighthouse en Vercel, entrega en Moodle.

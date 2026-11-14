@@ -6,6 +6,7 @@
   --fill: #e3e3e8;
   --text: #1d1d1f;
   --secondary: #6e6e73;
+  --placeholder: #5c5c61;
   --separator: #e5e5ea;
   --accent: #007aff;
   --link: #0066cc;
@@ -28,6 +29,7 @@
     --fill: #2c2c2e;
     --text: #f5f5f7;
     --secondary: #98989d;
+    --placeholder: #98989d;
     --separator: #38383a;
     --accent: #0a84ff;
     --link: #2997ff;
@@ -47,6 +49,7 @@
   --color-fill: var(--fill);
   --color-text: var(--text);
   --color-secondary: var(--secondary);
+  --color-placeholder: var(--placeholder);
   --color-separator: var(--separator);
   --color-accent: var(--accent);
   --color-link: var(--link);

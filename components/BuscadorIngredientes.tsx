@@ -36,18 +36,24 @@ export function BuscadorIngredientes({ ingredientes, onCambiar }: Props) {
   const sugerencias = q ? conocidos.filter(n => norm(n).includes(q) && !elegidos.has(clave(n))).slice(0, MAX_SUGERENCIAS) : []
   const listaVisible = abierto && sugerencias.length > 0
 
-  function agregar(nombre: string) {
-    const limpio = nombre.trim().replace(/\s+/g, ' ')
-    if (!limpio) return
-    const repetido = ingredientes.find(i => clave(i) === clave(limpio))
-    if (repetido) {
-      setSacudir(repetido)
-    } else if (ingredientes.length < MAX_INGREDIENTES) {
-      onCambiar([...ingredientes, conocidos.find(n => clave(n) === clave(limpio)) ?? capitalizar(limpio)])
+  // Accepts "huevos, arroz": the API splits on commas, so the chips must too.
+  function agregar(entrada: string) {
+    const siguiente = [...ingredientes]
+    for (const parte of entrada.split(',')) {
+      const limpio = parte.trim().replace(/\s+/g, ' ')
+      if (!limpio) continue
+      const repetido = siguiente.find(i => clave(i) === clave(limpio))
+      if (repetido) setSacudir(repetido)
+      else if (siguiente.length < MAX_INGREDIENTES) siguiente.push(conocidos.find(n => clave(n) === clave(limpio)) ?? capitalizar(limpio))
     }
+    if (siguiente.length !== ingredientes.length) onCambiar(siguiente)
     setTexto('')
     setActivo(-1)
   }
+
+  // Enter with the list open and nothing highlighted takes the best suggestion, so "hue" becomes "Huevo".
+  const mejorSugerencia = () =>
+    sugerencias.find(n => norm(n) === q) ?? sugerencias.find(n => norm(n).startsWith(q)) ?? sugerencias[0]
 
   const quitar = (nombre: string) => onCambiar(ingredientes.filter(i => i !== nombre))
 
@@ -62,7 +68,7 @@ export function BuscadorIngredientes({ ingredientes, onCambiar }: Props) {
       setActivo(a => (a <= 0 ? sugerencias.length - 1 : a - 1))
     } else if (e.key === 'Enter' || e.key === ',') {
       e.preventDefault()
-      agregar(listaVisible && activo >= 0 ? sugerencias[activo] : texto)
+      agregar(listaVisible ? (activo >= 0 ? sugerencias[activo] : mejorSugerencia()) : texto)
     } else if (e.key === 'Escape') {
       if (listaVisible) setAbierto(false)
       else setTexto('')
@@ -102,7 +108,7 @@ export function BuscadorIngredientes({ ingredientes, onCambiar }: Props) {
             }}
             onKeyDown={teclas}
             onBlur={() => setAbierto(false)}
-            className="min-w-0 flex-1 bg-transparent text-[17px] text-text placeholder:text-secondary focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-[17px] text-text placeholder:text-placeholder focus:outline-none"
           />
         </div>
         <AnimatePresence>

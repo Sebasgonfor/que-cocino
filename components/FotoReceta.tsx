@@ -12,8 +12,9 @@ export function FotoReceta({ receta, sizes, prioridad = false, className = '' }:
       {receta.imagen ? (
         <Image src={receta.imagen} alt={`Foto de ${receta.nombre}`} fill sizes={sizes} loading={prioridad ? 'eager' : 'lazy'} fetchPriority={prioridad ? 'high' : 'auto'} className="object-cover" />
       ) : (
-        <div className="absolute inset-0 grid place-items-center bg-[linear-gradient(135deg,var(--fill),var(--surface))] text-secondary">
-          <IconoLibro size={36} className="opacity-40" />
+        // Dark in both modes: hero and detail put white text and clear-glass buttons on top.
+        <div data-sin-foto className="absolute inset-0 grid place-items-center bg-[linear-gradient(135deg,#3a3a3c,#1c1c1e)] text-white">
+          <IconoLibro size={36} className="opacity-30" />
         </div>
       )}
     </motion.div>

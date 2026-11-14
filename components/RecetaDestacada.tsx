@@ -1,7 +1,7 @@
 'use client'
 
 import type { Resultado } from '@/lib/recetas/coincidencia'
-import { categoriaNombre } from '@/lib/recetas/textos'
+import { categoriaNombre, faltanCuenta } from '@/lib/recetas/textos'
 import { FotoReceta } from './FotoReceta'
 import { IconoCheck } from './iconos'
 
@@ -18,7 +18,7 @@ export function RecetaDestacada({ receta, onAbrir }: { receta: Resultado; onAbri
       <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_35%,rgba(0,0,0,0.66)_100%)]" />
       {receta.coincidencia !== null && (
         <span className={`absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold sm:left-5 sm:top-5 sm:px-3.5 sm:py-2 sm:text-[14px] ${completa ? 'text-[#1E7B34]' : 'text-[#1D1D1F]'}`}>
-          {completa ? <><IconoCheck size={14} />Tienes todo</> : `${receta.coincidencia}% · te falta ${receta.faltan.length}`}
+          {completa ? <><IconoCheck size={14} />Tienes todo</> : `${receta.coincidencia}% · ${faltanCuenta(receta.faltan.length)}`}
         </span>
       )}
       <span className="absolute inset-x-4 bottom-3.5 flex flex-wrap items-end justify-between gap-4 sm:inset-x-7 sm:bottom-6">

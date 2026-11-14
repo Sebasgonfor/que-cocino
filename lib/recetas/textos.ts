@@ -9,3 +9,8 @@ export const categoriaNombre: Record<Categoria, string> = {
 }
 
 export const capitalizar = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
+export const faltanCuenta = (n: number) => (n === 1 ? 'te falta 1' : `te faltan ${n}`)
+
+export const faltanCorto = (faltan: readonly string[]) =>
+  `${faltan.length === 1 ? 'Falta' : 'Faltan'} ${faltan.map(f => f.toLowerCase()).join(', ')}`
