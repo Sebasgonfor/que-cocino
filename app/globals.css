@@ -13,6 +13,8 @@
   --success: #34c759;
   --success-text: #1e7b34;
   --warning: #ff9500;
+  --warning-text: #8a4b00;
+  --accent-strong: #0062cc;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --glass-bg: rgba(255, 255, 255, 0.58);
   --glass-border: rgba(255, 255, 255, 0.88);
@@ -35,6 +37,8 @@
     --accent: #0a84ff;
     --link: #2997ff;
     --success-text: #30d158;
+    --warning-text: #ffb340;
+    --accent-strong: #0a6fe0;
     --glass-bg: rgba(44, 44, 46, 0.62);
     --glass-border: rgba(255, 255, 255, 0.14);
     --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -55,6 +59,8 @@
   --accent: #0a84ff;
   --link: #2997ff;
   --success-text: #30d158;
+  --warning-text: #ffb340;
+  --accent-strong: #0a6fe0;
   --glass-bg: rgba(44, 44, 46, 0.62);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -76,6 +82,8 @@
   --color-success: var(--success);
   --color-success-text: var(--success-text);
   --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-accent-strong: var(--accent-strong);
   --color-glass-ink: var(--glass-ink);
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
   --ease-apple: var(--ease);
@@ -153,6 +161,12 @@ body {
     opacity: 0;
   }
 }
+@keyframes paso {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
 @keyframes subir {
   from {
     opacity: 0;
@@ -161,6 +175,9 @@ body {
 }
 .anim-fade {
   animation: aparecer 200ms var(--ease);
+}
+.anim-paso {
+  animation: paso 320ms var(--ease);
 }
 .anim-sheet {
   animation: subir 480ms var(--ease);
