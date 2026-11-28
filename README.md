@@ -2,10 +2,10 @@
 
 Dime qué tienes en la nevera y te digo qué cocinar. Escribe los ingredientes que tienes y la app te muestra las recetas ordenadas por cuánto de cada una ya puedes hacer, qué te falta y cómo prepararla.
 
-Proyecto de la Formativa No1 de Desarrollo Web: una **API REST de consulta** y un **frontend que la consume**, en un solo proyecto Next.js.
+Proyecto de Desarrollo Web. **Formativa 1:** una API REST de consulta y un frontend que la consume. **Formativa 2:** el backend sale a un servidor real con base de datos (**Firestore**), se prueba y se despliega en Vercel.
 
 - **Demo:** https://que-cocino-weld.vercel.app
-- **Stack:** Next.js 16 (App Router y Route Handlers), React 19, TypeScript, Tailwind CSS 4, Motion, Radix Dialog, Vitest, Playwright.
+- **Stack:** Next.js 16 (App Router y Route Handlers), React 19, TypeScript, Tailwind CSS 4, Motion, Radix Dialog, Firebase Admin (Firestore), Vitest, Playwright.
 
 ## Qué puedes hacer
 
@@ -13,6 +13,7 @@ Proyecto de la Formativa No1 de Desarrollo Web: una **API REST de consulta** y u
 - **Ver el detalle:** ingredientes marcados como *Tienes*, *Te falta*, *Opcional* o *Básico*, y los pasos. El enlace se puede compartir (`?receta=<id>`).
 - **Modo cocina** (`/cocinar/<id>`): guía paso a paso a pantalla completa. Los tiempos del texto («3 minutos», «1 hora») se convierten solos en temporizadores que siguen corriendo al cambiar de paso. Teclado (← → y espacio), gesto de deslizar, pantalla encendida y lectura en voz alta cuando el navegador lo permite.
 - **Tema claro, oscuro o automático**, con la elección guardada.
+- **Filtrar** por categoría y por tiempo máximo (Hasta 15 min, 30 min o 1 h). Los filtros viven en la URL y se pueden compartir.
 - **Catálogo:** 41 recetas caseras y 57 ingredientes, todas con foto de licencia libre.
 
 ## Cómo correrlo
@@ -24,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Abre http://localhost:3000.
+Abre http://localhost:3000. Sin credenciales de Firebase la API lee `data/recetas.json`, así que funciona sin configurar nada. Para usar Firestore mira [Base de datos](#base-de-datos).
 
 ## API
 
@@ -34,8 +35,17 @@ Todas las respuestas son JSON. Los ingredientes no distinguen mayúsculas, tilde
 
 Recetas que puedes cocinar, ordenadas por coincidencia (más alta primero), luego por menos ingredientes faltantes y luego por menor tiempo. Las de 0 % no aparecen. Sin `ingredientes` devuelve todas, ordenadas por tiempo y con `coincidencia: null`.
 
+Filtros opcionales, combinables entre sí y con los ingredientes:
+
+| Parámetro | Valores |
+|---|---|
+| `categoria` | `desayuno`, `almuerzo`, `cena`, `postre`, `snack` |
+| `tiempoMax` | minutos, entero entre 1 y 1440 |
+| `dificultad` | `facil`, `media` |
+
 ```bash
 curl 'http://localhost:3000/api/recetas?ingredientes=huevo,arroz,tomate'
+curl 'http://localhost:3000/api/recetas?categoria=postre&tiempoMax=15'
 ```
 
 ```json
@@ -69,6 +79,22 @@ curl 'http://localhost:3000/api/ingredientes?q=ceb'
 ["Cebolla", "Cebolla larga"]
 ```
 
+### `GET /api/categorias`
+
+Las cinco categorías con su nombre y cuántas recetas tiene cada una.
+
+```json
+[{ "id": "postre", "nombre": "Postre", "total": 4 }]
+```
+
+### `GET /api/salud`
+
+Para comprobar un despliegue con una sola petición: estado, fuente de datos en uso (`firestore` o `json`), número de recetas y si se está sirviendo una copia vieja.
+
+```json
+{ "estado": "ok", "fuente": "firestore", "recetas": 41, "obsoleto": false, "hora": "2026-11-28T00:11:46.417Z" }
+```
+
 ### Errores
 
 Siempre con la misma forma:
@@ -79,16 +105,37 @@ Siempre con la misma forma:
 
 | Código | HTTP | Cuándo |
 |---|---|---|
-| `PARAMETRO_INVALIDO` | 400 | `ingredientes` pasa de 500 caracteres o de 20 elementos |
+| `PARAMETRO_INVALIDO` | 400 | `ingredientes` pasa de 500 caracteres o de 20 elementos, o un filtro tiene un valor que no existe |
 | `NO_ENCONTRADO` | 404 | La receta no existe |
+| `FUENTE_NO_DISPONIBLE` | 503 | Firestore no responde y no hay ninguna copia guardada |
+
+## Base de datos
+
+Las recetas viven en Firestore, colección `recetas` (un documento por receta; el campo `orden` conserva el orden del catálogo). El backend es la API de Next.js en Vercel: es el único que habla con la base, con una cuenta de servicio. Las reglas de Firestore están cerradas, el navegador nunca la toca.
+
+- **Caché:** la API guarda el catálogo 60 s en memoria, así que una ráfaga de peticiones cuesta una sola lectura.
+- **Si Firestore falla:** con una copia previa, la API la sigue sirviendo y `/api/salud` marca `obsoleto: true`. Sin copia responde `503 FUENTE_NO_DISPONIBLE`.
+- **Sin credenciales** (desarrollo, CI, pruebas): lee `data/recetas.json`.
+
+Variable de entorno (el JSON completo de la cuenta de servicio, en una sola línea):
+
+```bash
+FIREBASE_SERVICE_ACCOUNT='{"type":"service_account", ...}'
+```
+
+En local va en `.env.local`, que Git ignora. En Vercel se guarda como variable *sensitive*. Para cargar o recargar el catálogo (se puede repetir sin duplicar):
+
+```bash
+FIREBASE_SERVICE_ACCOUNT="$(cat ruta/a/clave.json)" node scripts/cargar-firestore.mjs
+```
 
 ## Pruebas
 
 ```bash
-npm test          # unitarias e integración de la API (Vitest)
+npm test          # unitarias, componentes e integración de la API (Vitest)
 npm run e2e       # flujo completo en el navegador (Playwright, compila y arranca la app)
 npm run lint
-npx tsc --noEmit
+npx next typegen && npx tsc --noEmit
 ```
 
 El CI de GitHub Actions corre lint, tipos, pruebas, build y e2e en cada push.
@@ -96,10 +143,12 @@ El CI de GitHub Actions corre lint, tipos, pruebas, build y e2e en cada push.
 ## Estructura
 
 ```
-app/api/              Route Handlers (el backend): recetas, recetas/[id], ingredientes
+app/api/              Route Handlers (el backend): recetas, recetas/[id], ingredientes, categorias, salud
 app/(principal)/      Pantalla de búsqueda con su encabezado y navegación
 app/cocinar/[id]/     Modo cocina (pantalla inmersiva)
-lib/recetas/          Lógica de coincidencia y normalización (funciones puras, con pruebas)
+lib/recetas/          Coincidencia, normalización y filtros (funciones puras); repositorio con caché
+lib/recetas/fuentes/  Fuente Firestore
+scripts/              Carga del catálogo a Firestore
 lib/cocina/           Detección de tiempos en los pasos
 data/                 recetas.json (41 recetas)
 components/           Interfaz

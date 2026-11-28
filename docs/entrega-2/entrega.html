@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Qué cocino? · Formativa No2</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --text: #1d1d1f; --sec: #6e6e73; --sep: #e5e5ea; --fill: #f5f5f7; --accent: #0066cc; --ok: #1e7b34; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; color: var(--text); font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1 { font-size: 34pt; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 6pt; }
+  h2 { font-size: 17pt; letter-spacing: -0.02em; margin: 0 0 8pt; padding-top: 4pt; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; }
+  p { margin: 0 0 7pt; }
+  a { color: var(--accent); text-decoration: none; }
+  .sec { color: var(--sec); }
+  .pag { break-before: page; }
+  .eyebrow { font-size: 9pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6pt; }
+  .portada { display: flex; flex-direction: column; gap: 14pt; }
+  .lead { font-size: 13pt; color: var(--sec); max-width: 150mm; }
+  .enlaces { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+  .enlace { background: var(--fill); border-radius: 10pt; padding: 9pt 12pt; }
+  .enlace b { display: block; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sec); font-weight: 600; }
+  .enlace span { font-size: 11pt; font-weight: 600; word-break: break-all; }
+  .meta { display: flex; gap: 18pt; font-size: 9.5pt; color: var(--sec); }
+  img.shot { width: 100%; border-radius: 10pt; border: 0.5pt solid var(--sep); display: block; }
+  .fila { display: grid; gap: 10pt; align-items: start; }
+  .fila.dos { grid-template-columns: 1fr 1fr; }
+  .fila.movil { grid-template-columns: 2.4fr 1fr; }
+  figure { margin: 0; }
+  figcaption { font-size: 8.5pt; color: var(--sec); margin-top: 4pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 4pt 0 8pt; }
+  th { text-align: left; font-weight: 600; color: var(--sec); font-size: 8.5pt; border-bottom: 1pt solid var(--sep); padding: 5pt 6pt; }
+  td { border-bottom: 0.5pt solid var(--sep); padding: 5pt 6pt; vertical-align: top; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: var(--fill); padding: 1pt 4pt; border-radius: 4pt; }
+  pre { font-family: "SF Mono", Menlo, monospace; font-size: 8.5pt; background: var(--fill); padding: 8pt 10pt; border-radius: 8pt; margin: 4pt 0 8pt; white-space: pre-wrap; line-height: 1.45; }
+  ul { margin: 0 0 7pt; padding-left: 14pt; }
+  li { margin-bottom: 2.5pt; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 6pt 0 10pt; }
+  .kpi { background: var(--fill); border-radius: 10pt; padding: 9pt 10pt; }
+  .kpi b { display: block; font-size: 18pt; letter-spacing: -0.02em; }
+  .kpi span { font-size: 8.5pt; color: var(--sec); }
+  .flujo { display: flex; align-items: stretch; gap: 6pt; margin: 6pt 0 10pt; font-size: 9pt; }
+  .caja { flex: 1; border: 1pt solid var(--sep); border-radius: 9pt; padding: 7pt 8pt; }
+  .caja b { display: block; font-size: 9.5pt; margin-bottom: 2pt; }
+  .flecha { align-self: center; color: var(--sec); font-size: 13pt; }
+  .nota { border-left: 3pt solid var(--sep); padding: 2pt 0 2pt 9pt; color: var(--sec); font-size: 9.5pt; }
+
+  .flujo.v { flex-direction: column; }
+  .tag { display:inline-block; font-size:8pt; font-weight:600; padding:1pt 6pt; border-radius:8pt; background:#e8f5ec; color:var(--ok); }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div class="eyebrow">Formativa No2 · Desarrollo Web · Exia</div>
+  <h1>¿Qué cocino?<br>en un servidor real</h1>
+  <p class="lead">El backend de la Formativa 1 deja de leer un archivo y pasa a una base de datos en la nube (Firestore), se despliega en Vercel y se prueba de punta a punta, incluyendo qué pasa cuando la base falla.</p>
+  <div class="enlaces">
+    <div class="enlace"><b>Aplicación desplegada</b><span><a href="https://que-cocino-weld.vercel.app">que-cocino-weld.vercel.app</a></span></div>
+    <div class="enlace"><b>Repositorio</b><span><a href="https://github.com/Sebasgonfor/que-cocino">github.com/Sebasgonfor/que-cocino</a></span></div>
+    <div class="enlace"><b>Comprobar el servidor</b><span><a href="https://que-cocino-weld.vercel.app/api/salud">/api/salud</a></span></div>
+    <div class="enlace"><b>Base de datos</b><span>Firestore · proyecto que-cocino-formativa</span></div>
+  </div>
+  <div class="meta"><span>Autor: Sebasgonfor</span><span>Entrega: 27 de noviembre de 2026</span><span>Next.js 16 · Firestore · Vercel</span></div>
+  <figure><img class="shot" src="img/filtros.jpg" alt="Pantalla con filtros de categoría y tiempo"><figcaption>Nuevo: filtros por categoría y tiempo máximo. La consulta «huevo, arroz · Almuerzo · hasta 30 min» llega al servidor, que la resuelve contra Firestore.</figcaption></figure>
+</section>
+
+<section class="pag">
+  <h2>1. Qué pide la formativa y cómo se cumple</h2>
+  <p>La Formativa 2 pide montar el backend en un servidor y probar el proyecto, con un lenguaje y su framework, una base de datos, Git/GitHub y un entorno de pruebas.</p>
+  <table>
+    <tr><th style="width:30%">Requisito</th><th>Cómo se cumple</th></tr>
+    <tr><td>Backend en un servidor</td><td>La API (Route Handlers de Next.js, TypeScript) corre en Vercel con URL pública. <code>/api/salud</code> responde el estado y la fuente de datos en uso.</td></tr>
+    <tr><td>Base de datos</td><td>Firestore, colección <code>recetas</code>, con las 41 recetas. El servidor es el único que la lee, con una cuenta de servicio.</td></tr>
+    <tr><td>Git y GitHub</td><td>Repositorio público con commits convencionales y CI en GitHub Actions.</td></tr>
+    <tr><td>Entorno de pruebas</td><td>124 pruebas unitarias y 26 de punta a punta, que corren sin credenciales (con el catálogo local) y también contra Firestore.</td></tr>
+    <tr><td>Documentación</td><td>README con endpoints, variable de entorno, carga de datos y comportamiento ante fallos.</td></tr>
+  </table>
+  <h3>Qué cambió respecto a la Formativa 1</h3>
+  <div class="kpis">
+    <div class="kpi"><b>JSON → Firestore</b><span>fuente de datos</span></div>
+    <div class="kpi"><b>3 → 5</b><span>endpoints (+ categorías, salud)</span></div>
+    <div class="kpi"><b>88 → 124</b><span>pruebas unitarias</span></div>
+    <div class="kpi"><b>23 → 26</b><span>pruebas de punta a punta</span></div>
+  </div>
+  <ul>
+    <li>La API acepta filtros <code>categoria</code>, <code>tiempoMax</code> y <code>dificultad</code>, combinables con los ingredientes.</li>
+    <li>El frontend suma chips de filtro que viven en la URL (enlace compartible) y un estado vacío propio para filtros.</li>
+    <li>Nuevo error <code>503 FUENTE_NO_DISPONIBLE</code> y manejo de la base caída.</li>
+    <li>Se corrigió el CI, que fallaba en la revisión de tipos (faltaba generar los tipos de rutas antes de <code>tsc</code>).</li>
+  </ul>
+</section>
+
+<section class="pag">
+  <h2>2. Arquitectura</h2>
+  <div class="flujo">
+    <div class="caja"><b>Navegador</b>React · <code>fetch</code> a <code>/api/*</code>. Nunca toca la base.</div><div class="flecha">→</div>
+    <div class="caja"><b>API en Vercel</b>Route Handlers · validación · filtros · coincidencia</div><div class="flecha">→</div>
+    <div class="caja"><b>Repositorio</b>caché 60 s · copia de respaldo</div><div class="flecha">→</div>
+    <div class="caja"><b>Firestore</b>colección <code>recetas</code> · reglas cerradas</div>
+  </div>
+  <h3>El repositorio: una sola puerta a los datos</h3>
+  <p>Todos los endpoints leen a través de <code>lib/recetas/repositorio.ts</code>. La fuente es intercambiable: Firestore cuando hay credenciales y el catálogo local cuando no (desarrollo, CI y pruebas). Esa separación permitió probar la lógica de caché y de fallos sin base de datos real.</p>
+  <table>
+    <tr><th style="width:32%">Situación</th><th>Comportamiento</th><th style="width:20%">Prueba</th></tr>
+    <tr><td>Ráfaga de peticiones</td><td>Una sola lectura a Firestore por cada 60 s; las demás salen de memoria.</td><td>sí</td></tr>
+    <tr><td>Peticiones simultáneas con la caché vacía</td><td>Comparten una única lectura en curso.</td><td>sí</td></tr>
+    <tr><td>Firestore falla con una copia previa</td><td>Sigue sirviendo la copia y <code>/api/salud</code> marca <code>obsoleto: true</code>.</td><td>sí</td></tr>
+    <tr><td>Firestore falla sin copia</td><td>Responde <code>503 FUENTE_NO_DISPONIBLE</code> con mensaje claro, sin traza de error.</td><td>sí</td></tr>
+    <tr><td>Variable de entorno rota</td><td>Cae al catálogo local y lo registra en el log, en vez de tumbar la app.</td><td>no</td></tr>
+  </table>
+  <h3>Modelo de datos</h3>
+  <p>Un documento por receta, con el <code>id</code> como identificador: <code>nombre, categoria, tiempo, porciones, dificultad, imagen, ingredientes[{nombre, cantidad, opcional}], pasos[]</code>. Se guardan anidados porque la receta siempre se lee completa. El campo extra <code>orden</code> conserva el orden del catálogo, porque Firestore devuelve los documentos por id, no por ese orden; la API lo quita antes de responder.</p>
+  <h3>Seguridad</h3>
+  <ul>
+    <li><b>Reglas cerradas:</b> una lectura directa a Firestore desde fuera responde <code>403 PERMISSION_DENIED</code> (comprobado). Solo el servidor entra, con una cuenta de servicio.</li>
+    <li><b>Credencial:</b> vive solo en variables de entorno (<code>.env.local</code> ignorado por Git y variable <i>sensitive</i> en Vercel). No está en el repositorio.</li>
+    <li><b>Entradas:</b> todos los parámetros se validan; un filtro inválido da <code>400</code>, nunca un error 500.</li>
+  </ul>
+</section>
+
+<section class="pag">
+  <h2>3. La API ampliada</h2>
+  <table>
+    <tr><th style="width:42%">Endpoint</th><th>Qué devuelve</th></tr>
+    <tr><td><code>GET /api/recetas?ingredientes=&amp;categoria=&amp;tiempoMax=&amp;dificultad=</code></td><td>Recetas por coincidencia, filtradas.</td></tr>
+    <tr><td><code>GET /api/recetas/:id</code></td><td>Una receta completa.</td></tr>
+    <tr><td><code>GET /api/ingredientes?q=</code></td><td>Ingredientes para el autocompletado.</td></tr>
+    <tr><td><code>GET /api/categorias</code> <span class="tag">nuevo</span></td><td>Las 5 categorías con su cantidad de recetas.</td></tr>
+    <tr><td><code>GET /api/salud</code> <span class="tag">nuevo</span></td><td>Estado, fuente de datos, recetas y si la copia es vieja.</td></tr>
+  </table>
+  <h3>Respuestas reales de producción</h3>
+  <pre>GET /api/salud
+{ "estado": "ok", "fuente": "firestore", "recetas": 41, "obsoleto": false,
+  "hora": "2026-11-28T00:11:46.417Z" }
+
+GET /api/categorias
+[ {"id":"desayuno","nombre":"Desayuno","total":10}, {"id":"almuerzo","nombre":"Almuerzo","total":12},
+  {"id":"cena","nombre":"Cena","total":8}, {"id":"postre","nombre":"Postre","total":4},
+  {"id":"snack","nombre":"Snack","total":7} ]
+
+GET /api/recetas?categoria=postre&amp;tiempoMax=15
+{ "total": 2, "resultados": [ fresas-con-crema, salpicon ] }
+
+GET /api/recetas?categoria=pizza   →  400
+{ "error": { "codigo": "PARAMETRO_INVALIDO",
+  "mensaje": "El parámetro 'categoria' debe ser uno de: desayuno, almuerzo, cena, postre, snack." } }</pre>
+  <table>
+    <tr><th>Código</th><th>HTTP</th><th>Cuándo</th></tr>
+    <tr><td><code>PARAMETRO_INVALIDO</code></td><td>400</td><td>Ingredientes de más o un filtro con valor inexistente.</td></tr>
+    <tr><td><code>NO_ENCONTRADO</code></td><td>404</td><td>La receta no existe.</td></tr>
+    <tr><td><code>FUENTE_NO_DISPONIBLE</code></td><td>503</td><td>Firestore no responde y no hay copia.</td></tr>
+  </table>
+  <div class="fila movil">
+    <figure><img class="shot" style="height:36mm;object-fit:cover;object-position:top" src="img/vacio.jpg" alt="Estado vacío por filtros"><figcaption>Estado vacío por filtros.</figcaption></figure>
+    <figure><img class="shot" style="height:36mm;object-fit:cover;object-position:top" src="img/filtros-movil.jpg" alt="Filtros en móvil"><figcaption>Móvil, modo oscuro.</figcaption></figure>
+  </div>
+</section>
+
+<section class="pag">
+  <h2>4. Pruebas y verificación</h2>
+  <div class="kpis">
+    <div class="kpi"><b class="ok">124</b><span>pruebas unitarias · 17 archivos</span></div>
+    <div class="kpi"><b class="ok">26</b><span>pruebas de punta a punta</span></div>
+    <div class="kpi"><b class="ok">0</b><span>errores de tipos y de lint</span></div>
+    <div class="kpi"><b>TDD</b><span>las pruebas unitarias nuevas fallaron antes de pasar</span></div>
+  </div>
+  <h3>Qué se probó en esta entrega</h3>
+  <table>
+    <tr><th style="width:30%">Pieza</th><th>Casos</th></tr>
+    <tr><td>Filtros (<code>filtros.ts</code>)</td><td>Lectura de parámetros sin importar mayúsculas ni espacios; vacíos tratados como ausentes; rechazo de <code>pizza</code>, <code>abc</code>, <code>0</code>, <code>-5</code>, <code>1.5</code>, <code>99999</code>; combinación de los tres filtros; no muta la lista.</td></tr>
+    <tr><td>Repositorio</td><td>Caché vigente y vencida, copia vieja ante fallo, error sin copia, lectura única compartida, búsqueda por id, estado.</td></tr>
+    <tr><td>API</td><td>Categorías con conteo, salud sin caché, filtros combinados con el orden por coincidencia, lista vacía con 200, 400 con mensaje que nombra el parámetro.</td></tr>
+    <tr><td>Frontend</td><td>Petición con y sin filtros, espera de 250 ms al cambiar un filtro, chips con <code>aria-pressed</code>, categorías de respaldo si falla la API, «Limpiar filtros».</td></tr>
+    <tr><td>Punta a punta</td><td>Filtrar y limpiar con la URL actualizada, restaurar filtros desde un enlace, estado vacío por filtros.</td></tr>
+  </table>
+  <h3>Producción contra Firestore real</h3>
+  <table>
+    <tr><th>Comprobación</th><th>Resultado</th></tr>
+    <tr><td><code>/api/salud</code></td><td class="ok">estado ok · fuente firestore · 41 recetas</td></tr>
+    <tr><td>Búsqueda «huevo, arroz, tomate»</td><td class="ok">22 resultados · primero Arroz con huevo, 100 %</td></tr>
+    <tr><td>Filtro <code>categoria=postre&amp;tiempoMax=15</code></td><td class="ok">2 resultados: fresas-con-crema, salpicon</td></tr>
+    <tr><td>Receta inexistente · categoría inválida</td><td class="ok">404 · 400 con el formato de error</td></tr>
+    <tr><td>Lectura directa a Firestore sin credenciales</td><td class="ok">403 PERMISSION_DENIED</td></tr>
+    <tr><td>Tiempo de respuesta de <code>/api/recetas</code></td><td>1.7 s la primera · 0.36 y 0.44 s las siguientes</td></tr>
+  </table>
+  <p class="nota">Las 26 pruebas de punta a punta pasaron en la máquina de desarrollo con Firestore conectado y también con el catálogo local (sin credenciales).</p>
+</section>
+
+<section class="pag">
+  <h2>5. Límites conocidos y siguientes pasos</h2>
+  <ul>
+    <li><b>Primera petición lenta:</b> la primera respuesta tras desplegar tardó 1.7 s y las siguientes entre 0.36 y 0.44 s. Probablemente es arranque en frío más la conexión a Firestore, pero no lo medí por separado, así que queda como hipótesis.</li>
+    <li><b>La caché es por instancia:</b> cada instancia del servidor guarda su propia copia durante 60 s, así que un cambio en Firestore puede tardar hasta un minuto en verse. Para un catálogo que casi no cambia es aceptable.</li>
+    <li><b>La variable de entorno rota no tiene prueba automática:</b> el comportamiento está implementado (cae al catálogo local) pero se verificó solo leyendo el código.</li>
+    <li><b>Sin escritura:</b> la API es de consulta. Crear o editar recetas, favoritas y cuentas de usuario quedan para una fase posterior.</li>
+  </ul>
+  <h3>Créditos</h3>
+  <p>Las fotos tienen licencias libres; autores y licencias en <code>public/fotos/CREDITOS.md</code> del repositorio.</p>
+</section>
+
+</body>
+</html>
