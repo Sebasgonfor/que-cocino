@@ -9,7 +9,7 @@
 ## Tareas
 | ID | Tarea | Estado | Evidencia |
 |----|-------|--------|-----------|
-| P1 | Almacén persistente genérico (`lib/almacen`) con sincronía entre componentes y pestañas, seguro en SSR | pendiente | |
+| P1 | Almacén persistente genérico (`lib/almacen`) con sincronía entre componentes y pestañas, seguro en SSR | hecho | `npx vitest run`: store, merge/dedupe, hooks (15+8 tests) en verde |
 | P2 | Favoritas: corazón en detalle y tarjetas, página `/favoritas` (usa `GET /api/recetas?ids=`) | pendiente | |
 | P3 | Despensa: página `/despensa` con buscador de ingredientes, "Ver qué puedo cocinar" y "Usar mi despensa" en el inicio | pendiente | |
 | P4 | Compras: "Agregar lo que falta" desde el detalle, página `/compras` (marcar, quitar, limpiar, "pasar a despensa") | pendiente | |
