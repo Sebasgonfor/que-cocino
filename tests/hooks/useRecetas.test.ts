@@ -104,3 +104,30 @@ describe('useRecetas', () => {
     expect(result.current.estado).toBe('error')
   })
 })
+
+describe('useRecetas filters', () => {
+  it('adds categoria and tiempoMax to the request when they are set', async () => {
+    renderHook(() => useRecetas(['huevo'], { categoria: 'postre', tiempoMax: 30 }))
+    await avanzar(0)
+    const url = decodeURIComponent(pendientes[0].url)
+    expect(url).toContain('ingredientes=huevo')
+    expect(url).toContain('categoria=postre')
+    expect(url).toContain('tiempoMax=30')
+  })
+
+  it('omits filters that are not set', async () => {
+    renderHook(() => useRecetas(['huevo']))
+    await avanzar(0)
+    expect(pendientes[0].url).not.toContain('categoria')
+    expect(pendientes[0].url).not.toContain('tiempoMax')
+  })
+
+  it('asks again, debounced, when a filter changes', async () => {
+    const { rerender } = renderHook(({ f }) => useRecetas(['huevo'], f), { initialProps: { f: {} as { categoria?: 'cena' } } })
+    await avanzar(0)
+    rerender({ f: { categoria: 'cena' } })
+    await avanzar(260)
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(decodeURIComponent(pendientes[1].url)).toContain('categoria=cena')
+  })
+})

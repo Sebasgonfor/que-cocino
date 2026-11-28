@@ -4,11 +4,13 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import { useRecetaUrl } from '@/hooks/useRecetaUrl'
-import { useRecetas } from '@/hooks/useRecetas'
+import { useRecetas, type FiltrosUi } from '@/hooks/useRecetas'
+import { CATEGORIAS } from '@/lib/recetas/filtros'
 import type { Receta } from '@/lib/recetas/tipos'
 import { Aviso } from './Aviso'
 import { DetalleReceta } from './DetalleReceta'
 import { BuscadorIngredientes } from './BuscadorIngredientes'
+import { FiltrosRecetas } from './FiltrosRecetas'
 import { ErrorRecetas, Esqueletos, SinResultados } from './Estados'
 import { RecetaDestacada } from './RecetaDestacada'
 import { TarjetaReceta } from './TarjetaReceta'
@@ -17,13 +19,20 @@ const EASE = [0.32, 0.72, 0, 1] as const
 
 const leerIngredientes = (valor: string | null) => [...new Set((valor ?? '').split(',').map(s => s.trim()).filter(Boolean))].slice(0, 20)
 
+const leerFiltros = (p: URLSearchParams): FiltrosUi => {
+  const categoria = CATEGORIAS.find(c => c === p.get('categoria'))
+  const minutos = Number(p.get('tiempoMax'))
+  return { ...(categoria && { categoria }), ...(Number.isInteger(minutos) && minutos > 0 && { tiempoMax: minutos }) }
+}
+
 export function PantallaRecetas() {
   const router = useRouter()
   const pathname = usePathname()
   const params = useSearchParams()
   // Local state is the source of truth: router.replace is async, so reading chips back from the URL drops fast consecutive adds.
   const [ingredientes, setIngredientes] = useState(() => leerIngredientes(params.get('ingredientes')))
-  const { estado, resultados, reintentar, actualizando } = useRecetas(ingredientes)
+  const [filtros, setFiltros] = useState<FiltrosUi>(() => leerFiltros(params))
+  const { estado, resultados, reintentar, actualizando } = useRecetas(ingredientes, filtros)
 
   const cambiar = useCallback(
     (siguiente: string[]) => {
@@ -31,6 +40,20 @@ export function PantallaRecetas() {
       const p = new URLSearchParams(window.location.search)
       if (siguiente.length) p.set('ingredientes', siguiente.join(','))
       else p.delete('ingredientes')
+      const qs = p.toString()
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
+    },
+    [pathname, router],
+  )
+
+  const cambiarFiltros = useCallback(
+    (siguiente: FiltrosUi) => {
+      setFiltros(siguiente)
+      const p = new URLSearchParams(window.location.search)
+      if (siguiente.categoria) p.set('categoria', siguiente.categoria)
+      else p.delete('categoria')
+      if (siguiente.tiempoMax) p.set('tiempoMax', String(siguiente.tiempoMax))
+      else p.delete('tiempoMax')
       const qs = p.toString()
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
     },
@@ -72,13 +95,19 @@ export function PantallaRecetas() {
       <Aviso mensaje={aviso} onOcultar={ocultarAviso} />
       {detalle && <DetalleReceta key={detalle.id} receta={detalle} ingredientes={ingredientes} onCerrar={cerrar} onEmpezar={() => router.push(`/cocinar/${encodeURIComponent(detalle.id)}`)} onAviso={setAviso} />}
       <BuscadorIngredientes ingredientes={ingredientes} onCambiar={cambiar} />
+      <FiltrosRecetas filtros={filtros} onCambiar={cambiarFiltros} />
       <section aria-label="Recetas" aria-live="polite" aria-busy={actualizando} className="flex flex-col gap-5 sm:gap-7">
         {estado === 'cargando' ? (
           <Esqueletos />
         ) : estado === 'error' ? (
           <ErrorRecetas onReintentar={reintentar} />
         ) : !destacada ? (
-          <SinResultados ingredientes={ingredientes} onQuitar={n => cambiar(ingredientes.filter(i => i !== n))} />
+          <SinResultados
+            ingredientes={ingredientes}
+            onQuitar={n => cambiar(ingredientes.filter(i => i !== n))}
+            hayFiltros={Boolean(filtros.categoria || filtros.tiempoMax)}
+            onLimpiarFiltros={() => cambiarFiltros({})}
+          />
         ) : (
           <div className={`flex flex-col gap-5 transition-opacity duration-200 sm:gap-7 ${actualizando ? 'opacity-50' : ''}`}>
             <RecetaDestacada key={destacada.id} receta={destacada} onAbrir={abrir} />

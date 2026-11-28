@@ -2,13 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Resultado } from '@/lib/recetas/coincidencia'
+import type { Categoria } from '@/lib/recetas/tipos'
 
 export type EstadoRecetas = 'cargando' | 'listo' | 'error'
+export type FiltrosUi = { categoria?: Categoria; tiempoMax?: number }
 
 const ESPERA_MS = 250
 
-export function useRecetas(ingredientes: string[]) {
+export function useRecetas(ingredientes: string[], filtros: FiltrosUi = {}) {
   const clave = ingredientes.join(',')
+  const { categoria, tiempoMax } = filtros
   const [estado, setEstado] = useState<EstadoRecetas>('cargando')
   const [resultados, setResultados] = useState<Resultado[]>([])
   const [actualizando, setActualizando] = useState(false)
@@ -24,7 +27,10 @@ export function useRecetas(ingredientes: string[]) {
       setActualizando(true)
       setEstado(e => (e === 'error' ? 'cargando' : e))
       try {
-        const r = await fetch(`/api/recetas?ingredientes=${encodeURIComponent(clave)}`, { signal: control.signal })
+        const qs = new URLSearchParams({ ingredientes: clave })
+        if (categoria) qs.set('categoria', categoria)
+        if (tiempoMax) qs.set('tiempoMax', String(tiempoMax))
+        const r = await fetch(`/api/recetas?${qs}`, { signal: control.signal })
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
         const datos: { resultados: Resultado[] } = await r.json()
         if (control.signal.aborted) return
@@ -40,7 +46,7 @@ export function useRecetas(ingredientes: string[]) {
       clearTimeout(espera)
       control.abort()
     }
-  }, [clave, intento])
+  }, [clave, categoria, tiempoMax, intento])
 
   const reintentar = useCallback(() => setIntento(n => n + 1), [])
 

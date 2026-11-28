@@ -19,16 +19,23 @@ export function Esqueletos() {
   )
 }
 
-export function SinResultados({ ingredientes, onQuitar }: { ingredientes: string[]; onQuitar: (nombre: string) => void }) {
+type PropsSinResultados = { ingredientes: string[]; onQuitar: (nombre: string) => void; hayFiltros?: boolean; onLimpiarFiltros?: () => void }
+
+export function SinResultados({ ingredientes, onQuitar, hayFiltros = false, onLimpiarFiltros }: PropsSinResultados) {
   return (
     <div role="status" className="flex flex-col items-center gap-4 rounded-card bg-surface px-6 py-12 text-center">
       <span className="grid size-14 place-items-center rounded-full bg-fill text-secondary">
         <IconoBuscar size={26} />
       </span>
       <div className="flex flex-col gap-1">
-        <p className="text-[20px] font-semibold">Ninguna receta usa eso todavía</p>
-        <p className="text-secondary">Prueba quitando un ingrediente.</p>
+        <p className="text-[20px] font-semibold">{hayFiltros ? 'Ninguna receta cumple esos filtros' : 'Ninguna receta usa eso todavía'}</p>
+        <p className="text-secondary">{hayFiltros ? 'Prueba con otra categoría o con más tiempo.' : 'Prueba quitando un ingrediente.'}</p>
       </div>
+      {hayFiltros && onLimpiarFiltros && (
+        <button type="button" onClick={onLimpiarFiltros} className="flex h-11 items-center rounded-full bg-accent-strong px-5 text-[15px] font-semibold text-white transition-transform duration-200 ease-apple active:scale-95">
+          Limpiar filtros
+        </button>
+      )}
       <div className="flex flex-wrap justify-center gap-2">
         {ingredientes.map(n => (
           <button
