@@ -63,3 +63,11 @@ export function crearAlmacen<T>(clave: string, vacio: T, validar: (crudo: unknow
     useValor: () => useSyncExternalStore(suscribir, leer, () => vacio),
   }
 }
+
+// False on the server and during hydration, true afterwards: lets pages avoid flashing the "empty" state before storage is read.
+export const useHidratado = () =>
+  useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )

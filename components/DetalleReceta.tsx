@@ -7,8 +7,9 @@ import { norm } from '@/lib/recetas/normalizar'
 import { categoriaNombre } from '@/lib/recetas/textos'
 import type { Receta } from '@/lib/recetas/tipos'
 import { AnilloCoincidencia } from './AnilloCoincidencia'
+import { BotonFavorita } from './BotonFavorita'
 import { FotoReceta } from './FotoReceta'
-import { IconoCerrar, IconoCheck, IconoCompartir, IconoCorazon, IconoPlay, IconoTemporizador } from './iconos'
+import { IconoCerrar, IconoCheck, IconoCompartir, IconoPlay } from './iconos'
 
 type Props = { receta: Receta; ingredientes: string[]; onCerrar: () => void; onEmpezar: () => void; onAviso?: (mensaje: string) => void }
 
@@ -25,19 +26,6 @@ function Marca({ estado }: { estado: EstadoIngrediente }) {
   if (estado === 'falta') return <span className="size-[22px] flex-none rounded-full border-2 border-warning" aria-hidden="true" />
   if (estado === 'opcional') return <span className="size-[22px] flex-none rounded-full border-2 border-separator" aria-hidden="true" />
   return <span className="grid size-[22px] flex-none place-items-center rounded-full bg-separator text-[13px] font-bold text-secondary" aria-hidden="true">–</span>
-}
-
-function BotonPronto({ etiqueta, children, className }: { etiqueta: string; children: React.ReactNode; className: string }) {
-  return (
-    <span className="group relative">
-      <button type="button" aria-disabled="true" aria-label={etiqueta} title="Llega en la Fase 2" className={`cursor-not-allowed ${className}`}>
-        {children}
-      </button>
-      <span role="tooltip" className="pointer-events-none absolute right-0 top-full z-10 mt-2 whitespace-nowrap rounded-lg bg-text px-2.5 py-1.5 text-[13px] font-medium text-bg opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
-        Llega en la Fase 2
-      </span>
-    </span>
-  )
 }
 
 export function DetalleReceta({ receta, ingredientes, onCerrar, onEmpezar, onAviso }: Props) {
@@ -91,9 +79,7 @@ export function DetalleReceta({ receta, ingredientes, onCerrar, onEmpezar, onAvi
                 <IconoCerrar size={18} />
               </Dialog.Close>
               <div className="glass-clear flex gap-1 rounded-full p-1 shadow-[0_4px_14px_rgba(0,0,0,0.18)]">
-                <BotonPronto etiqueta="Guardar en favoritas" className="grid size-9 place-items-center rounded-full text-white/70">
-                  <IconoCorazon size={18} />
-                </BotonPronto>
+                <BotonFavorita id={receta.id} />
                 <button type="button" onClick={compartir} aria-label={copiado ? 'Enlace copiado' : 'Compartir'} className="grid size-9 place-items-center rounded-full text-white transition-transform duration-200 ease-apple active:scale-90">
                   {copiado ? <IconoCheck size={18} /> : <IconoCompartir size={18} />}
                 </button>
@@ -176,10 +162,6 @@ export function DetalleReceta({ receta, ingredientes, onCerrar, onEmpezar, onAvi
               <IconoPlay size={18} />
               Empezar a cocinar
             </button>
-            <BotonPronto etiqueta="Temporizador" className="flex h-12 items-center gap-2 whitespace-nowrap rounded-full bg-[rgba(120,120,128,0.16)] px-4 text-[16px] font-semibold text-glass-ink/70 sm:px-5">
-              <IconoTemporizador size={18} />
-              <span className="hidden sm:inline">Temporizador</span>
-            </BotonPronto>
           </div>
         </Dialog.Content>
       </Dialog.Portal>

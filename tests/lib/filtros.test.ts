@@ -20,8 +20,16 @@ describe('leerFiltros', () => {
     expect(leer('categoria=&tiempoMax=&dificultad=')).toEqual({ ok: true, filtros: {} })
   })
 
+  it('reads a comma list of ids, trimming and dropping empty pieces', () => {
+    expect(leer('ids=arroz-con-huevo,%20huevos-pericos,,')).toEqual({ ok: true, filtros: { ids: ['arroz-con-huevo', 'huevos-pericos'] } })
+    expect(leer('ids=')).toEqual({ ok: true, filtros: {} })
+  })
+
   it.each([
     ['categoria=pizza', /categoria/],
+    ['ids=' + Array.from({ length: 51 }, (_, i) => 'r' + i).join(','), /ids/],
+    ['ids=con%20espacio', /ids/],
+    ['ids=' + 'a'.repeat(81), /ids/],
     ['tiempoMax=abc', /tiempoMax/],
     ['tiempoMax=0', /tiempoMax/],
     ['tiempoMax=-5', /tiempoMax/],
@@ -58,5 +66,12 @@ describe('filtrar', () => {
     const copia = [...RECETAS]
     expect(filtrar(RECETAS, {})).toHaveLength(RECETAS.length)
     expect(RECETAS).toEqual(copia)
+  })
+
+  it('keeps only the requested ids and combines with other filters', () => {
+    const [a, b] = RECETAS
+    expect(filtrar(RECETAS, { ids: [a.id, b.id] }).map(r => r.id).sort()).toEqual([a.id, b.id].sort())
+    expect(filtrar(RECETAS, { ids: [a.id], tiempoMax: 1 })).toEqual([])
+    expect(filtrar(RECETAS, { ids: ['no-existe'] })).toEqual([])
   })
 })

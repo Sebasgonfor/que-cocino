@@ -2,11 +2,10 @@
 
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
-import { useRecetaUrl } from '@/hooks/useRecetaUrl'
+import { useCallback, useState } from 'react'
+import { useDetalleReceta } from '@/hooks/useDetalleReceta'
 import { useRecetas, type FiltrosUi } from '@/hooks/useRecetas'
 import { CATEGORIAS } from '@/lib/recetas/filtros'
-import type { Receta } from '@/lib/recetas/tipos'
 import { Aviso } from './Aviso'
 import { DetalleReceta } from './DetalleReceta'
 import { BuscadorIngredientes } from './BuscadorIngredientes'
@@ -60,34 +59,7 @@ export function PantallaRecetas() {
     [pathname, router],
   )
 
-  const { id: abierta, abrir, cerrar } = useRecetaUrl()
-  const [cargada, setCargada] = useState<Receta | null>(null)
-  const [aviso, setAviso] = useState<string | null>(null)
-  const ocultarAviso = useCallback(() => setAviso(null), [])
-
-  useEffect(() => {
-    if (!abierta) return
-    const control = new AbortController()
-    fetch(`/api/recetas/${encodeURIComponent(abierta)}`, { signal: control.signal })
-      .then(async r => {
-        if (r.status === 404) {
-          setAviso('Esa receta ya no está disponible')
-          cerrar()
-          return
-        }
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        setCargada(await r.json())
-      })
-      .catch(() => {
-        if (control.signal.aborted) return
-        setAviso('No pudimos abrir la receta. Inténtalo otra vez.')
-        cerrar()
-      })
-    return () => control.abort()
-  }, [abierta, cerrar])
-
-  // Cards already carry the recipe, so the sheet opens without waiting for the request.
-  const detalle = abierta ? (cargada?.id === abierta ? cargada : resultados.find(r => r.id === abierta)) : undefined
+  const { detalle, abrir, cerrar, aviso, setAviso, ocultarAviso } = useDetalleReceta(resultados)
   const [destacada, ...resto] = resultados
 
   return (

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { IconoBuscar, IconoQuitar } from './iconos'
 
 export function Esqueletos() {
@@ -71,3 +72,20 @@ export function ErrorRecetas({ onReintentar }: { onReintentar: () => void }) {
     </div>
   )
 }
+
+// Empty states for the personal screens (favorites, pantry, shopping list).
+export function EstadoVacio({ icono, titulo, texto, children }: { icono: ReactNode; titulo: string; texto: string; children?: ReactNode }) {
+  return (
+    <div role="status" className="anim-fade flex flex-col items-center gap-4 rounded-card bg-surface px-6 py-12 text-center">
+      <span className="grid size-14 place-items-center rounded-full bg-fill text-secondary">{icono}</span>
+      <div className="flex max-w-md flex-col gap-1">
+        <p className="text-[20px] font-semibold">{titulo}</p>
+        <p className="text-secondary">{texto}</p>
+      </div>
+      {children}
+    </div>
+  )
+}
+
+export const botonPrimario =
+  'inline-flex h-11 items-center justify-center rounded-full bg-accent-strong px-6 text-[16px] font-semibold text-white transition-transform duration-200 ease-apple active:scale-95'

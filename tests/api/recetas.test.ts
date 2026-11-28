@@ -41,6 +41,22 @@ describe('GET /api/recetas', () => {
     expect((await res.json()).error.codigo).toBe('PARAMETRO_INVALIDO')
   })
 
+  it('filters by ids and combines with the other filters', async () => {
+    const solo = await (await pedir('?ids=arroz-con-huevo,huevos-pericos')).json()
+    expect(solo.resultados.map((r: { id: string }) => r.id).sort()).toEqual(['arroz-con-huevo', 'huevos-pericos'])
+    const combinado = await (await pedir('?ids=arroz-con-huevo,huevos-pericos&ingredientes=arroz')).json()
+    expect(combinado.resultados.map((r: { id: string }) => r.id)).toEqual(['arroz-con-huevo'])
+    expect((await (await pedir('?ids=no-existe')).json()).total).toBe(0)
+  })
+
+  it('rejects more than 50 ids or malformed ids', async () => {
+    for (const ids of [Array.from({ length: 51 }, (_, i) => 'r' + i).join(','), 'con%20espacio']) {
+      const res = await pedir('?ids=' + ids)
+      expect(res.status).toBe(400)
+      expect((await res.json()).error.codigo).toBe('PARAMETRO_INVALIDO')
+    }
+  })
+
   it('answers fast', async () => {
     const t = performance.now()
     await pedir('?ingredientes=huevo,arroz,tomate,cebolla,papa')
