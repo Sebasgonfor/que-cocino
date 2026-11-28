@@ -2,6 +2,7 @@
 
 import * as Dialog from '@radix-ui/react-dialog'
 import { useRef, useState } from 'react'
+import { useCompras } from '@/hooks/useCompras'
 import { canonizar, estadoIngrediente, type EstadoIngrediente } from '@/lib/recetas/estado'
 import { norm } from '@/lib/recetas/normalizar'
 import { categoriaNombre } from '@/lib/recetas/textos'
@@ -9,7 +10,7 @@ import type { Receta } from '@/lib/recetas/tipos'
 import { AnilloCoincidencia } from './AnilloCoincidencia'
 import { BotonFavorita } from './BotonFavorita'
 import { FotoReceta } from './FotoReceta'
-import { IconoCerrar, IconoCheck, IconoCompartir, IconoPlay } from './iconos'
+import { IconoCerrar, IconoCheck, IconoCompartir, IconoLista, IconoPlay } from './iconos'
 
 type Props = { receta: Receta; ingredientes: string[]; onCerrar: () => void; onEmpezar: () => void; onAviso?: (mensaje: string) => void }
 
@@ -31,6 +32,7 @@ function Marca({ estado }: { estado: EstadoIngrediente }) {
 export function DetalleReceta({ receta, ingredientes, onCerrar, onEmpezar, onAviso }: Props) {
   const titulo = useRef<HTMLHeadingElement>(null)
   const [copiado, setCopiado] = useState(false)
+  const { agregar } = useCompras()
 
   const tengo = canonizar(ingredientes, new Set(receta.ingredientes.map(g => norm(g.nombre))))
   const filas = receta.ingredientes
@@ -39,6 +41,11 @@ export function DetalleReceta({ receta, ingredientes, onCerrar, onEmpezar, onAvi
   const necesarios = filas.filter(f => f.estado === 'tienes' || f.estado === 'falta')
   const faltan = filas.filter(f => f.estado === 'falta').length
   const coincidencia = necesarios.length ? Math.round((100 * (necesarios.length - faltan)) / necesarios.length) : 0
+
+  function agregarFaltantes() {
+    const n = agregar(filas.filter(f => f.estado === 'falta').map(f => ({ nombre: f.nombre, cantidad: f.cantidad, recetaId: receta.id })))
+    onAviso?.(n ? `Agregamos ${n} a tu lista de compras` : 'Ya está todo en tu lista de compras')
+  }
 
   async function compartir() {
     const url = window.location.href
@@ -123,7 +130,19 @@ export function DetalleReceta({ receta, ingredientes, onCerrar, onEmpezar, onAvi
 
             <div className="grid items-start gap-5 md:grid-cols-2">
               <section className="flex flex-col gap-2">
-                <h3 className="ml-4 text-[13px] uppercase tracking-[0.04em] text-secondary">Ingredientes</h3>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="ml-4 text-[13px] uppercase tracking-[0.04em] text-secondary">Ingredientes</h3>
+                  {faltan > 0 && (
+                    <button
+                      type="button"
+                      onClick={agregarFaltantes}
+                      className="flex h-11 items-center gap-1.5 rounded-full bg-fill px-4 text-[14px] font-semibold transition-transform duration-200 ease-apple active:scale-95"
+                    >
+                      <IconoLista size={16} />
+                      Agregar lo que falta
+                    </button>
+                  )}
+                </div>
                 <ul className="overflow-hidden rounded-[14px] bg-surface">
                   {filas.map(f => (
                     <li key={f.nombre} data-ingrediente={f.estado} className="flex items-center gap-3 border-b border-separator px-4 py-3 last:border-b-0">

@@ -50,3 +50,24 @@ test('pantry: save ingredients, cook with them, and use them from the home', asy
   await expect(page.getByRole('button', { name: /Usar mi despensa/ })).toHaveCount(0)
   await expect(page.locator('[data-receta]').first()).toContainText('Arroz con huevo')
 })
+
+test('shopping list: add what is missing, buy it and move it to the pantry', async ({ page }) => {
+  await page.goto('/?ingredientes=Huevo')
+  await page.locator('[data-receta]').filter({ hasText: 'Arroz con huevo' }).first().click()
+  const detalle = page.getByRole('dialog')
+  const agregar = detalle.getByRole('button', { name: 'Agregar lo que falta' })
+  await agregar.click()
+  await expect(page.getByText('Agregamos 1 a tu lista de compras')).toBeVisible()
+  await agregar.click()
+  await expect(page.getByText('Ya está todo en tu lista de compras')).toBeVisible()
+
+  await page.goto('/compras')
+  await expect(page.getByRole('checkbox')).toHaveCount(1)
+  await expect(page.getByText('1 pendiente', { exact: true })).toBeVisible()
+  await page.getByRole('checkbox', { name: /Arroz/ }).check({ force: true })
+  await page.getByRole('button', { name: 'Pasar comprados a la despensa' }).click()
+  await expect(page.getByText('Tu lista de compras está vacía')).toBeVisible()
+
+  await page.goto('/despensa')
+  await expect(page.getByRole('button', { name: 'Quitar Arroz' })).toBeVisible()
+})
