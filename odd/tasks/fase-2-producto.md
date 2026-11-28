@@ -11,7 +11,7 @@
 |----|-------|--------|-----------|
 | P1 | Almacén persistente genérico (`lib/almacen`) con sincronía entre componentes y pestañas, seguro en SSR | hecho | `npx vitest run`: store, merge/dedupe, hooks (15+8 tests) en verde |
 | P2 | Favoritas: corazón en detalle y tarjetas, página `/favoritas` (usa `GET /api/recetas?ids=`) | hecho | vitest 163 en verde (API ids, filtros, BotonFavorita, tarjetas, PantallaFavoritas); e2e favoritas en verde |
-| P3 | Despensa: página `/despensa` con buscador de ingredientes, "Ver qué puedo cocinar" y "Usar mi despensa" en el inicio | pendiente | |
+| P3 | Despensa: página `/despensa` con buscador de ingredientes, "Ver qué puedo cocinar" y "Usar mi despensa" en el inicio | hecho | vitest (PantallaDespensa, Usar mi despensa) y e2e despensa en verde |
 | P4 | Compras: "Agregar lo que falta" desde el detalle, página `/compras` (marcar, quitar, limpiar, "pasar a despensa") | pendiente | |
 | P5 | Barra de navegación real (enlaces, estado activo, contador de compras); quitar "Temporizador" y todo "Fase 2" | pendiente | |
 

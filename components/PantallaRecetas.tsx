@@ -3,6 +3,7 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useState } from 'react'
+import { useDespensa } from '@/hooks/useDespensa'
 import { useDetalleReceta } from '@/hooks/useDetalleReceta'
 import { useRecetas, type FiltrosUi } from '@/hooks/useRecetas'
 import { CATEGORIAS } from '@/lib/recetas/filtros'
@@ -10,6 +11,7 @@ import { Aviso } from './Aviso'
 import { DetalleReceta } from './DetalleReceta'
 import { BuscadorIngredientes } from './BuscadorIngredientes'
 import { FiltrosRecetas } from './FiltrosRecetas'
+import { IconoCanasta } from './iconos'
 import { ErrorRecetas, Esqueletos, SinResultados } from './Estados'
 import { RecetaDestacada } from './RecetaDestacada'
 import { TarjetaReceta } from './TarjetaReceta'
@@ -59,6 +61,7 @@ export function PantallaRecetas() {
     [pathname, router],
   )
 
+  const despensa = useDespensa().nombres
   const { detalle, abrir, cerrar, aviso, setAviso, ocultarAviso } = useDetalleReceta(resultados)
   const [destacada, ...resto] = resultados
 
@@ -67,6 +70,16 @@ export function PantallaRecetas() {
       <Aviso mensaje={aviso} onOcultar={ocultarAviso} />
       {detalle && <DetalleReceta key={detalle.id} receta={detalle} ingredientes={ingredientes} onCerrar={cerrar} onEmpezar={() => router.push(`/cocinar/${encodeURIComponent(detalle.id)}`)} onAviso={setAviso} />}
       <BuscadorIngredientes ingredientes={ingredientes} onCambiar={cambiar} />
+      {despensa.length > 0 && ingredientes.length === 0 && (
+        <button
+          type="button"
+          onClick={() => cambiar(despensa.slice(0, 20))}
+          className="anim-fade flex h-11 w-fit items-center gap-2 rounded-full bg-fill px-4 text-[15px] font-semibold transition-transform duration-200 ease-apple active:scale-95"
+        >
+          <IconoCanasta size={18} />
+          Usar mi despensa ({despensa.length})
+        </button>
+      )}
       <FiltrosRecetas filtros={filtros} onCambiar={cambiarFiltros} />
       <section aria-label="Recetas" aria-live="polite" aria-busy={actualizando} className="flex flex-col gap-5 sm:gap-7">
         {estado === 'cargando' ? (

@@ -25,3 +25,28 @@ test('favorites: save from the home, see them on /favoritas, survive a reload an
   await expect(page.getByText('Aún no tienes favoritas')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Ver recetas' })).toHaveAttribute('href', '/')
 })
+
+test('pantry: save ingredients, cook with them, and use them from the home', async ({ page }) => {
+  await page.goto('/despensa')
+  await expect(page.getByText('Tu despensa está vacía')).toBeVisible()
+  const input = page.getByRole('combobox')
+  for (const n of ['Huevo', 'Arroz']) {
+    await input.fill(n)
+    await input.press('Enter')
+  }
+  await expect(page.getByRole('button', { name: /^Quitar / })).toHaveCount(2)
+
+  await page.reload()
+  await expect(page.getByRole('button', { name: /^Quitar / })).toHaveCount(2)
+
+  await page.getByRole('link', { name: 'Ver qué puedo cocinar' }).click()
+  await expect(page).toHaveURL(/ingredientes=Huevo%2CArroz|ingredientes=Huevo,Arroz/)
+  await expect(page.locator('[data-receta]').first()).toContainText('Arroz con huevo')
+
+  // Home without chips offers the pantry.
+  await page.goto('/')
+  await page.getByRole('button', { name: /Usar mi despensa/ }).click()
+  await expect(page.getByRole('button', { name: 'Quitar Huevo' }).first()).toBeVisible()
+  await expect(page.getByRole('button', { name: /Usar mi despensa/ })).toHaveCount(0)
+  await expect(page.locator('[data-receta]').first()).toContainText('Arroz con huevo')
+})
