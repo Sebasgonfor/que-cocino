@@ -13,6 +13,9 @@ Proyecto de Desarrollo Web. **Formativa 1:** una API REST de consulta y un front
 - **Ver el detalle:** ingredientes marcados como *Tienes*, *Te falta*, *Opcional* o *Básico*, y los pasos. El enlace se puede compartir (`?receta=<id>`).
 - **Modo cocina** (`/cocinar/<id>`): guía paso a paso a pantalla completa. Los tiempos del texto («3 minutos», «1 hora») se convierten solos en temporizadores que siguen corriendo al cambiar de paso. Teclado (← → y espacio), gesto de deslizar, pantalla encendida y lectura en voz alta cuando el navegador lo permite.
 - **Tema claro, oscuro o automático**, con la elección guardada.
+- **Favoritas:** el corazón en cada receta las guarda; la pantalla `/favoritas` las reúne.
+- **Despensa** (`/despensa`): guarda lo que siempre tienes en casa y con un botón ves qué puedes cocinar. En el inicio, «Usar mi despensa» rellena la búsqueda.
+- **Lista de compras** (`/compras`): desde una receta agregas lo que te falta; marcas lo comprado, lo pasas a la despensa o lo limpias.
 - **Filtrar** por categoría y por tiempo máximo (Hasta 15 min, 30 min o 1 h). Los filtros viven en la URL y se pueden compartir.
 - **Catálogo:** 41 recetas caseras y 57 ingredientes, todas con foto de licencia libre.
 
@@ -42,6 +45,7 @@ Filtros opcionales, combinables entre sí y con los ingredientes:
 | `categoria` | `desayuno`, `almuerzo`, `cena`, `postre`, `snack` |
 | `tiempoMax` | minutos, entero entre 1 y 1440 |
 | `dificultad` | `facil`, `media` |
+| `ids` | lista de ids separados por coma (máximo 50). La usa la pantalla de favoritas |
 
 ```bash
 curl 'http://localhost:3000/api/recetas?ingredientes=huevo,arroz,tomate'
@@ -129,6 +133,10 @@ En local va en `.env.local`, que Git ignora. En Vercel se guarda como variable *
 FIREBASE_SERVICE_ACCOUNT="$(cat ruta/a/clave.json)" node scripts/cargar-firestore.mjs
 ```
 
+### Datos personales
+
+Favoritas, despensa y lista de compras se guardan en el navegador (`localStorage`, claves `quecocino:*`), sin cuentas. Se actualizan al instante entre pantallas y pestañas. No se sincronizan entre dispositivos: eso pediría iniciar sesión, y queda fuera de este alcance.
+
 ## Pruebas
 
 ```bash
@@ -151,7 +159,8 @@ lib/recetas/fuentes/  Fuente Firestore
 scripts/              Carga del catálogo a Firestore
 lib/cocina/           Detección de tiempos en los pasos
 data/                 recetas.json (41 recetas)
-components/           Interfaz
+components/           Interfaz (búsqueda, filtros, favoritas, despensa, compras, modo cocina)
+lib/almacen/          Almacenes en localStorage (favoritas, despensa, compras)
 hooks/                useRecetas (debounce y cancelación), useRecetaUrl, useTemporizadores
 tests/, e2e/          Pruebas de Vitest y Playwright
 docs/, odd/           Plan de implementación y documentos de cada funcionalidad
