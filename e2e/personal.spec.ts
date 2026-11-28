@@ -71,3 +71,34 @@ test('shopping list: add what is missing, buy it and move it to the pantry', asy
   await page.goto('/despensa')
   await expect(page.getByRole('button', { name: 'Quitar Arroz' })).toBeVisible()
 })
+
+test('navigation links work, mark the current page and no "coming soon" text is left', async ({ page }) => {
+  await page.goto('/')
+  const nav = page.getByRole('navigation', { name: 'Secciones' })
+  await expect(nav.getByRole('link', { name: 'Recetas' })).toHaveAttribute('aria-current', 'page')
+  for (const [nombre, ruta] of [['Despensa', '/despensa'], ['Favoritas', '/favoritas'], ['Compras', '/compras'], ['Recetas', '/']] as const) {
+    await nav.getByRole('link', { name: nombre }).click()
+    await expect(page).toHaveURL(new RegExp(`${ruta === '/' ? '/$' : ruta}$`))
+    await expect(nav.getByRole('link', { name: nombre })).toHaveAttribute('aria-current', 'page')
+    expect(await page.content()).not.toContain('Llega en la')
+    await expect(page.locator('[aria-disabled="true"]')).toHaveCount(0)
+  }
+  await page.locator('[data-receta]').first().click()
+  await expect(page.getByRole('dialog').getByRole('button', { name: 'Temporizador' })).toHaveCount(0)
+  expect(await page.content()).not.toContain('Llega en la')
+})
+
+test('the personal screens have no horizontal scroll at 375 px, even with 120 items and long names', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.addInitScript(() => {
+    const items = Array.from({ length: 120 }, (_, i) => ({ nombre: i === 0 ? 'x'.repeat(110) : `Producto ${i}`, cantidad: 'una cantidad bastante larga '.repeat(3), comprado: i % 3 === 0 }))
+    localStorage.setItem('quecocino:compras', JSON.stringify(items))
+    localStorage.setItem('quecocino:despensa', JSON.stringify(Array.from({ length: 20 }, (_, i) => `Ingrediente ${i}`)))
+    localStorage.setItem('quecocino:favoritas', JSON.stringify(['arroz-con-huevo', 'huevos-pericos']))
+  })
+  for (const ruta of ['/compras', '/despensa', '/favoritas']) {
+    await page.goto(ruta)
+    await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), ruta).toBeLessThanOrEqual(375)
+  }
+})

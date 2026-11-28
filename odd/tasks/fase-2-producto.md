@@ -13,7 +13,7 @@
 | P2 | Favoritas: corazón en detalle y tarjetas, página `/favoritas` (usa `GET /api/recetas?ids=`) | hecho | vitest 163 en verde (API ids, filtros, BotonFavorita, tarjetas, PantallaFavoritas); e2e favoritas en verde |
 | P3 | Despensa: página `/despensa` con buscador de ingredientes, "Ver qué puedo cocinar" y "Usar mi despensa" en el inicio | hecho | vitest (PantallaDespensa, Usar mi despensa) y e2e despensa en verde |
 | P4 | Compras: "Agregar lo que falta" desde el detalle, página `/compras` (marcar, quitar, limpiar, "pasar a despensa") | hecho | vitest PantallaCompras + agregar lo que falta; e2e compras en verde |
-| P5 | Barra de navegación real (enlaces, estado activo, contador de compras); quitar "Temporizador" y todo "Fase 2" | pendiente | |
+| P5 | Barra de navegación real (enlaces, estado activo, contador de compras); quitar "Temporizador" y todo "Fase 2" | hecho | vitest BarraNavegacion; e2e navegación, cursor y 375 px en verde |
 
 ## Criterios de aceptación
 - Ningún texto "Fase 2" ni botón desactivado queda en la app.
@@ -22,4 +22,7 @@
 - Teclado completo, `aria-*` correctos, `prefers-reduced-motion` respetado.
 
 ## Verificación
-Pendiente.
+- `npx vitest run`: 24 archivos, 183 pruebas en verde.
+- `npx playwright test`: 31 pruebas en verde (incluye favoritas, despensa, compras, navegación y 375 px).
+- `npm run lint`: sin problemas. `npx next typegen && npx tsc --noEmit`: sin errores.
+- `rg "Fase 2" app components hooks lib tests e2e`: sin resultados.

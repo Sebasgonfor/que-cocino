@@ -79,13 +79,13 @@ test.describe('detail over a light photo', () => {
   })
 })
 
-test('clickable things show the hand cursor, disabled ones do not', async ({ page }) => {
+test('clickable things show the hand cursor, including the navigation links', async ({ page }) => {
   await page.goto('/?ingredientes=Huevo')
   const cursor = (sel: string) => page.locator(sel).first().evaluate(el => getComputedStyle(el).cursor)
   await expect(page.locator('[data-receta]').first()).toBeVisible()
   expect(await cursor('[data-receta]')).toBe('pointer')
   expect(await cursor('button[aria-label^="Quitar"]')).toBe('pointer')
-  expect(await cursor('nav button[aria-disabled="true"]')).toBe('not-allowed')
+  expect(await cursor('nav a[href="/despensa"]')).toBe('pointer')
 })
 
 test('the search field shows one soft focus ring, not two outlines', async ({ page }) => {

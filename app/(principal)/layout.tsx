@@ -24,7 +24,7 @@ export default function PrincipalLayout({ children }: LayoutProps<'/'>) {
           </a>
         </footer>
       </div>
-      <BarraNavegacion activa="recetas" />
+      <BarraNavegacion />
     </>
   )
 }

@@ -64,7 +64,7 @@ describe('DetalleReceta', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Guardar en favoritas' }))
     expect(screen.getByRole('button', { name: 'Quitar de favoritas' }).getAttribute('aria-pressed')).toBe('true')
     expect(document.querySelector('[aria-disabled="true"]')).toBeNull()
-    expect(screen.queryByText(/Fase 2/)).toBeNull()
+    expect(screen.queryByText(/Llega en la/)).toBeNull()
   })
 })
 
